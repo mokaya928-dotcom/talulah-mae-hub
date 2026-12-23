@@ -48,8 +48,8 @@ window.CREATOR_CONFIG = {
     verified: true,
     badgeText: "Official Page",
     tagline: "Real couple energy, late night sets, and everything way too wild for Instagram 👀 Come play with us inside.",
-    coverImage: "images/talulah-overlook.jpg",
-    coverPosition: "center 26%",
+    coverImage: "images/fav-outdoors.jpg",
+    coverPosition: "center 32%",
     heroImage: "images/talulah-outdoor-of.jpg",
     heroPosition: "center 14%",
   },
@@ -64,7 +64,9 @@ window.CREATOR_CONFIG = {
     highlights: ["Daily Posts", "2x Weekly Videos", "Free Rebill Video"],
     cta: "Unlock VIP Access",
     url: "https://onlyfans.com/fit_elf_tal",
-    vaultTeaser: "images/talulah-pink-top.jpg",
+    previewImage: "images/fav-elf-bench.jpg",
+    previewPosition: "center 24%",
+    vaultTeaser: "images/fav-nurse-vault.jpg",
     icon: "onlyfans",
   },
 
@@ -77,6 +79,8 @@ window.CREATOR_CONFIG = {
     description: "Jump in free for teasers, previews & instant PPV clip drops.",
     cta: "Join Free",
     url: "https://onlyfans.com/naughtytalulah/c82",
+    previewImage: "images/fav-bed-emerald.jpg",
+    previewPosition: "center 28%",
     icon: "onlyfans",
   },
 
@@ -195,6 +199,11 @@ window.CREATOR_CONFIG = {
 
   gallery: [
     {
+      src: "images/fav-snow.jpg",
+      alt: "Snow Day Tease",
+      pos: "center 18%",
+    },
+    {
       src: "images/theswitchcouple_1754837347_3696166022488116053_65693884057.jpg",
       alt: "Cabana Vibes",
       pos: "center 24%",
@@ -205,8 +214,8 @@ window.CREATOR_CONFIG = {
       pos: "center 16%",
     },
     {
-      src: "images/talulah-outdoor.jpg",
-      alt: "Desert Chill",
+      src: "images/talulah-pink-top.jpg",
+      alt: "Morning Glow",
       pos: "center 16%",
     },
     {
@@ -215,14 +224,9 @@ window.CREATOR_CONFIG = {
       pos: "center 20%",
     },
     {
-      src: "images/talulah-black-tank.jpg",
-      alt: "Late Night",
-      pos: "center 16%",
-    },
-    {
-      src: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
-      alt: "Emerald Set",
-      pos: "center 14%",
+      src: "images/talulah-overlook.jpg",
+      alt: "Lake Overlook",
+      pos: "center 20%",
     },
   ],
 

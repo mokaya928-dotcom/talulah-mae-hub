@@ -379,6 +379,16 @@
     document.getElementById("spotlightDesc").textContent = s.description;
     document.getElementById("spotlightCta").textContent = ctaText;
 
+    const spotPrev = document.getElementById("spotlightPreview");
+    const spotPrevImg = document.getElementById("spotlightPreviewImg");
+    if (spotPrev && spotPrevImg && s.previewImage) {
+      spotPrevImg.src = s.previewImage;
+      if (s.previewPosition) spotPrevImg.style.objectPosition = s.previewPosition;
+      spotPrev.hidden = false;
+    } else if (spotPrev) {
+      spotPrev.hidden = true;
+    }
+
     const highlightsEl = document.getElementById("spotlightHighlights");
     if (highlightsEl && Array.isArray(s.highlights)) {
       highlightsEl.innerHTML = s.highlights
@@ -399,6 +409,15 @@
       if (freeIcon) {
         freeIcon.className = `official-icon official-icon--${f.icon || "onlyfans"}`;
         freeIcon.innerHTML = BRAND_SVGS[f.icon || "onlyfans"] || "";
+      }
+      const freePrev = document.getElementById("freeFeedPreview");
+      const freePrevImg = document.getElementById("freeFeedPreviewImg");
+      if (freePrev && freePrevImg && f.previewImage) {
+        freePrevImg.src = f.previewImage;
+        if (f.previewPosition) freePrevImg.style.objectPosition = f.previewPosition;
+        freePrev.hidden = false;
+      } else if (freePrev) {
+        freePrev.hidden = true;
       }
       document.getElementById("freeFeedBadge").textContent = f.badge || "FREE PAGE";
       document.getElementById("freeFeedTitle").textContent = f.title || "OnlyFans Free";

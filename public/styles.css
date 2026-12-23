@@ -522,6 +522,32 @@ a { color: inherit; text-decoration: none; }
 
 .vip-panel:hover .vip-panel__cta { filter: brightness(1.06); transform: scale(1.015); }
 
+.card-preview {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border: 1px solid rgba(0, 175, 240, 0.22);
+}
+
+.card-preview--sm {
+  aspect-ratio: 4 / 3;
+}
+
+.card-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.vip-panel:hover .card-preview img,
+.free-panel:hover .card-preview img {
+  transform: scale(1.03);
+}
+
 /* Secondary Free Panel */
 .free-panel {
   display: flex;
