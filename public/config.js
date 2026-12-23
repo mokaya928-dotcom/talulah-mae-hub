@@ -1,11 +1,8 @@
 /**
- * Talulah Mae Studio Hub Configuration
- * Uses Megan's clean light OnlyFans-blue aesthetic with real studio photos & platform links.
+ * Talulah Mae Hub Configuration
+ * High-converting creator & couple copy, Megan's clean light palette, real photos & verified links.
  */
 window.CREATOR_CONFIG = {
-  /**
-   * Accent preset: "onlyfans" (clean light blue matching Megan's design) | "minimal" | "rose" | "champagne" | "crimson" | "violet" | "ice"
-   */
   theme: "onlyfans",
 
   analytics: {
@@ -14,15 +11,12 @@ window.CREATOR_CONFIG = {
     useWorkerTracking: true,
   },
 
-  /**
-   * Step 1 Opening Gate (light neutral screen before entering the full hub)
-   */
   entryGate: {
     enabled: true,
     photo: "images/theswitchcouple_1793123503_4017332236407675737_65693884057.jpg",
     photoPosition: "42% 18%",
     title: "Talulah Mae",
-    subtitle: "Official Links & Studio Hub",
+    subtitle: "Official Links · 18+",
     buttonText: "I'm 18+, continue",
     reportLabel: "Report",
     reportUrl: "report.html",
@@ -37,13 +31,13 @@ window.CREATOR_CONFIG = {
         label: "Studio Pink",
         heroImage: "images/theswitchcouple_1796241104_4043484694623183517_65693884057.jpg",
         heroPosition: "center 16%",
-        cta: "See What's Inside",
+        cta: "Unlock VIP Access",
       },
       B: {
         label: "Cabana Daylight",
         heroImage: "images/theswitchcouple_1754837347_3696166022488116053_65693884057.jpg",
         heroPosition: "center 24%",
-        cta: "Enter VIP Page",
+        cta: "See What's Inside",
       },
     },
   },
@@ -53,7 +47,7 @@ window.CREATOR_CONFIG = {
     handle: "@Talulah_Mae",
     verified: true,
     badgeText: "Official Page",
-    tagline: "Couple & studio productions — behind-the-scenes clips, VR180 releases, and everything we do not post on our main feed 👀",
+    tagline: "Real couple energy, late night sets, and everything way too wild for Instagram 👀 Come play with us inside.",
     coverImage: "images/theswitchcouple_1793123503_4017332236407675737_65693884057.jpg",
     coverPosition: "center 22%",
     heroImage: "images/theswitchcouple_1796241104_4043484694623183517_65693884057.jpg",
@@ -63,12 +57,12 @@ window.CREATOR_CONFIG = {
   spotlight: {
     id: "onlyfans_vip",
     platform: "OnlyFans",
-    badge: "VIP MEMBERSHIP",
+    badge: "ALL ACCESS · VIP",
     title: "OnlyFans VIP",
     handle: "@fit_elf_tal",
-    description: "Full-length studio productions, weekly couple drops, and direct 1-on-1 messages.",
-    highlights: ["Full-length releases", "Weekly drops", "@fit_elf_tal"],
-    cta: "See What's Inside",
+    description: "Full uncensored videos, our real couple sessions, weekly drops & 1-on-1 DMs directly with me 🔥",
+    highlights: ["Full Videos", "Couple Sessions", "1-on-1 Chat"],
+    cta: "Unlock VIP Access",
     url: "https://onlyfans.com/fit_elf_tal",
     vaultTeaser: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
     icon: "onlyfans",
@@ -77,27 +71,27 @@ window.CREATOR_CONFIG = {
   freeFeed: {
     enabled: true,
     id: "onlyfans_free",
-    badge: "FREE PAGE",
+    badge: "START FREE",
     title: "OnlyFans Free",
     handle: "@naughtytalulah",
-    description: "Free teaser clips, behind-the-scenes updates, and release alerts.",
-    cta: "Follow Free",
+    description: "Not ready for VIP? Jump in free for teasers, previews & individual clip drops.",
+    cta: "Join Free",
     url: "https://onlyfans.com/naughtytalulah/c75",
     icon: "onlyfans",
   },
 
   studioHighlights: [
     {
-      title: "Studio Productions",
-      note: "Full-length duo sets and uncensored archive releases.",
+      title: "Full Uncensored Videos",
+      note: "Real couple chemistry with zero cuts—posted straight to VIP every week.",
     },
     {
-      title: "VR180 Immersive",
-      note: "High-resolution 180-degree VR releases across major platforms.",
+      title: "Up-Close VR180",
+      note: "Put your headset on and step right into the room with us in 180° VR.",
     },
     {
-      title: "Weekly Highlights",
-      note: "New teaser reels & studio drops every week.",
+      title: "Private 1-on-1 Chat",
+      note: "Message me directly, request custom scenes, and get first dibs on new sets.",
     },
   ],
 
@@ -105,9 +99,9 @@ window.CREATOR_CONFIG = {
     {
       id: "fansly",
       name: "Fansly",
-      tag: "SUBSCRIPTION",
+      tag: "VIP TIERS",
       handle: "@fitelftal",
-      note: "Tiered memberships & exclusive feed",
+      note: "Pick your tier for full videos, customs & exclusive feed",
       url: "https://fans.ly/fitelftal",
       icon: "fansly",
       active: true,
@@ -115,9 +109,9 @@ window.CREATOR_CONFIG = {
     {
       id: "clips4sale",
       name: "Clips4Sale",
-      tag: "CLIP STORE",
-      handle: "Studio #420683",
-      note: "On-demand individual scene store",
+      tag: "BUY SINGLE CLIPS",
+      handle: "Naughty Talulah",
+      note: "Own our hottest individual scenes anytime—no subscription needed",
       url: "https://www.clips4sale.com/studio/420683/naughtytalulah",
       icon: "clips4sale",
       active: true,
@@ -125,9 +119,9 @@ window.CREATOR_CONFIG = {
     {
       id: "vr_slr",
       name: "SexLikeReal VR180",
-      tag: "VR180 LIBRARY",
+      tag: "IMMERSIVE VR",
       handle: "Naughty Talulah VR",
-      note: "Latest immersive VR180 releases",
+      note: "Step right into the action—watch our newest 180° VR scenes",
       url: "https://www.sexlikereal.com/studios/naughty-talulah-vr-1131?sort=mostRecent",
       icon: "vr_slr",
       active: true,
@@ -135,9 +129,9 @@ window.CREATOR_CONFIG = {
     {
       id: "vr_catalog",
       name: "VR Studio Feed",
-      tag: "NEW RELEASES",
-      handle: "VR Catalog",
-      note: "Full 3D/VR catalog & updates",
+      tag: "NEW VR DROPS",
+      handle: "Naughty Talulah VR",
+      note: "Fresh 180° VR releases & our full immersive archive",
       url: "https://vrporn.com/studio/naughty-talulah-vr/?category=new",
       icon: "vr",
       active: true,
@@ -147,9 +141,9 @@ window.CREATOR_CONFIG = {
   audienceChannel: {
     enabled: true,
     mode: "email",
-    platform: "Private VIP List",
-    note: "Join free for first access to new shoots and our direct backup links.",
-    cta: "Get Early Access",
+    platform: "Private VIP Drop List",
+    note: "IG takes pages down all the time—drop your email for secret links & new shoot alerts.",
+    cta: "Send Me Updates",
     url: "",
     icon: "telegram",
   },
@@ -159,7 +153,7 @@ window.CREATOR_CONFIG = {
       id: "instagram",
       platform: "Instagram",
       handle: "@talulahmaeswitch",
-      note: "Daily stories, reels & previews",
+      note: "Daily stories, outfit checks & teasers",
       url: "https://www.instagram.com/talulahmaeswitch",
       icon: "instagram",
       active: true,
@@ -168,7 +162,7 @@ window.CREATOR_CONFIG = {
       id: "x",
       platform: "X",
       handle: "@Talulah_Mae",
-      note: "Unfiltered updates & teasers",
+      note: "Spicier clips & late night posts",
       url: "https://www.x.com/Talulah_Mae",
       icon: "x",
       active: true,
@@ -196,12 +190,12 @@ window.CREATOR_CONFIG = {
   gallery: [
     {
       src: "images/theswitchcouple_1754837347_3696166022488116053_65693884057.jpg",
-      alt: "Cabana Afternoon",
+      alt: "Cabana Vibes",
       pos: "center 24%",
     },
     {
       src: "images/theswitchcouple_1796241104_4043484694623183517_65693884057.jpg",
-      alt: "Studio Pink",
+      alt: "Pink Room",
       pos: "center 16%",
     },
     {
@@ -211,7 +205,7 @@ window.CREATOR_CONFIG = {
     },
     {
       src: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
-      alt: "Emerald Set",
+      alt: "Emerald Lingerie",
       pos: "center 14%",
     },
   ],

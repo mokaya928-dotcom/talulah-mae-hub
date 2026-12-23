@@ -638,9 +638,9 @@
         <span class="deck-vault__scrim"></span>
       </span>
       <span class="deck-vault__body">
-        <span class="deck-vault__tag">${LOCK_SVG}<span>MEMBERS</span></span>
-        <strong class="deck-vault__title">Full Collection</strong>
-        <span class="deck-vault__cta">View More ↗</span>
+        <span class="deck-vault__tag">${LOCK_SVG}<span>MEMBERS ONLY</span></span>
+        <strong class="deck-vault__title">Want More?</strong>
+        <span class="deck-vault__cta">Unlock Inside ↗</span>
       </span>
     `;
     bindAgeGate(vault, "vault_card", cfg.spotlight.icon, cfg.spotlight.handle);
