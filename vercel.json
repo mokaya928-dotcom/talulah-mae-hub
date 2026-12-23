@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/hub?__p=/api/:path*" },
+    { "source": "/admin", "destination": "/api/hub?__p=/admin" },
+    { "source": "/privacy", "destination": "/api/hub?__p=/privacy" },
+    { "source": "/terms", "destination": "/api/hub?__p=/terms" },
+    { "source": "/report", "destination": "/api/hub?__p=/report" },
+    { "source": "/c/:slug", "destination": "/api/hub?__p=/c/:slug" },
+    { "source": "/media/:tenant/:id", "destination": "/api/hub?__p=/media/:tenant/:id" }
+  ]
+}

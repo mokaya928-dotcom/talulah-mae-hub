@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Talulah Mae</title>
+  <meta name="description" content="Official social profiles, studio highlights, and private community links for Talulah Mae." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f4f7fa" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Clean SFW Open Graph and Twitter Previews -->
+  <meta property="og:title" content="Talulah Mae" />
+  <meta property="og:description" content="Official social profiles, studio highlights, and verified links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/studio-avatar.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Talulah Mae" />
+  <meta name="twitter:description" content="Official social profiles, studio highlights, and verified links." />
+  <meta name="twitter:image" content="assets/studio-avatar.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-gated">
+  <!-- Step 1: Clean Light Opening Gate -->
+  <section class="entry-gate" id="entryGate" aria-label="Age confirmation">
+    <div class="entry-gate__main">
+      <div class="entry-gate__card">
+        <img
+          class="entry-gate__avatar"
+          id="gateImg"
+          src="assets/studio-avatar.svg"
+          alt="Talulah Mae"
+          width="88"
+          height="88"
+          decoding="async"
+        />
+        <h1 class="entry-gate__name" id="gateName">Talulah Mae</h1>
+        <p class="entry-gate__sub" id="gateSub">Official Links &amp; Studio Directory</p>
+        <button type="button" class="entry-gate__btn" id="gateContinueBtn">
+          I'm 18+, continue
+        </button>
+      </div>
+    </div>
+
+    <footer class="entry-gate__footer">
+      <a id="gateReportLink" href="report.html">Report</a>
+      <span aria-hidden="true">·</span>
+      <a id="gatePrivacyLink" href="privacy.html">Privacy</a>
+    </footer>
+  </section>
+
+  <!-- Step 2: Studio Hub -->
+  <main class="hub-shell" id="hubShell" hidden>
+    <div class="hub-card">
+      <!-- Top Controls -->
+      <header class="hub-topbar">
+        <div class="status-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span id="badgeText">Official Studio Hub</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="shareBtn" aria-label="Share link" title="Share link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+            <polyline points="16 6 12 2 8 6" />
+            <line x1="12" y1="2" x2="12" y2="15" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Hero -->
+      <section class="hero" aria-label="Studio Profile">
+        <div class="hero__cover">
+          <img id="heroCoverImg" src="assets/studio-cover.svg" alt="" aria-hidden="true" />
+          <div class="hero__cover-fade" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero__avatar-wrap">
+          <div class="hero__media">
+            <img id="heroImg" src="assets/studio-avatar.svg" alt="Talulah Mae" decoding="async" fetchpriority="high" />
+          </div>
+        </div>
+
+        <div class="hero__content">
+          <span class="hero__kicker">OFFICIAL STUDIO HUB</span>
+
+          <h1 class="hero__name">
+            <span id="profileName">Talulah Mae</span>
+            <span class="verified-badge" id="verifiedBadge" title="Verified Official" aria-label="Verified">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" fill="url(#studioBadgeGrad)" />
+                <path d="M8.4 12.2l2.3 2.3 4.9-5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                  <linearGradient id="studioBadgeGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#e879f9" />
+                    <stop offset="1" stop-color="#9333ea" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero__handle" id="profileHandle">@Talulah_Mae</p>
+          <p class="hero__tagline" id="profileTagline">
+            Couple &amp; studio productions — behind-the-scenes highlights, VR180 releases, and all verified links in one place.
+          </p>
+
+          <div class="hero__quick-icons" id="quickSocialIcons" aria-label="Quick social links"></div>
+        </div>
+      </section>
+
+      <div class="hub-body">
+        <!-- Promotional Banner -->
+        <div class="promo-strip" id="promoStrip" hidden></div>
+
+        <!-- Primary VIP Spotlight + Free Feed Strip -->
+        <section class="section" aria-label="Primary Access">
+          <a class="vip-panel liquid-card" id="spotlightCard" href="https://onlyfans.com/fit_elf_tal" target="_blank" rel="noopener noreferrer">
+            <div class="vip-panel__top">
+              <div class="vip-panel__brand">
+                <span class="official-icon official-icon--md official-icon--onlyfans" id="spotlightIcon" aria-hidden="true"></span>
+                <div>
+                  <span class="vip-panel__eyebrow" id="spotlightBadge">VIP MEMBERSHIP</span>
+                  <h2 class="vip-panel__title" id="spotlightTitle">OnlyFans VIP</h2>
+                </div>
+              </div>
+              <span class="vip-age-pill">18+</span>
+            </div>
+
+            <p class="vip-panel__desc" id="spotlightDesc">
+              Full-length studio productions, weekly couple drops, and direct 1-on-1 chat.
+            </p>
+
+            <div class="vip-panel__meta" id="spotlightHighlights">
+              <span>Full-length releases</span>
+              <span aria-hidden="true">·</span>
+              <span>Weekly drops</span>
+              <span aria-hidden="true">·</span>
+              <span>@fit_elf_tal</span>
+            </div>
+
+            <span class="vip-panel__cta">
+              <span id="spotlightCta">Enter VIP Page</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </span>
+          </a>
+
+          <!-- Free Page Tier -->
+          <a class="free-strip liquid-card" id="freeFeedCard" href="https://onlyfans.com/naughtytalulah/c75" target="_blank" rel="noopener noreferrer">
+            <div class="free-strip__left">
+              <span class="official-icon official-icon--onlyfans" id="freeFeedIcon" aria-hidden="true"></span>
+              <div>
+                <span class="free-strip__badge" id="freeFeedBadge">FREE PAGE</span>
+                <strong class="free-strip__title" id="freeFeedTitle">OnlyFans Free</strong>
+                <p class="free-strip__desc" id="freeFeedDesc">Free teasers, release announcements, and preview clips.</p>
+              </div>
+            </div>
+            <span class="free-strip__cta" id="freeFeedCta">Follow Free ↗</span>
+          </a>
+        </section>
+
+        <!-- Studio Production Highlights -->
+        <section class="section" aria-label="Studio Highlights">
+          <div class="inside-grid" id="studioHighlightsGrid">
+            <div class="inside-item">
+              <strong>Studio Productions</strong>
+              <span>Full-length duo sets and uncensored archive releases.</span>
+            </div>
+            <div class="inside-item">
+              <strong>VR180 Immersive</strong>
+              <span>High-resolution 180-degree VR releases across major studios.</span>
+            </div>
+            <div class="inside-item">
+              <strong>Tracked Highlights</strong>
+              <span>Weekly edited reels &amp; teaser drops linked right to our hubs.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Studio Platforms & VR180 Directory -->
+        <section class="section" id="studiosSection" aria-label="Studio Platforms and VR180 Libraries">
+          <div class="section-header">
+            <span class="section-label">Studio Libraries &amp; VR180</span>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <div class="studio-grid" id="studiosGrid"></div>
+        </section>
+
+        <!-- Inline VIP Backup Email Signup -->
+        <section class="section" id="audienceSection" aria-label="Release Alerts">
+          <div class="vip-inline-card">
+            <div class="vip-inline-head">
+              <span class="official-icon official-icon--telegram" id="audienceIcon" aria-hidden="true"></span>
+              <div>
+                <strong id="audienceTitle">Private Studio VIP List</strong>
+                <span id="audienceNote">Join free for new release alerts and direct backup links if a social account changes.</span>
+              </div>
+            </div>
+            <form class="vip-inline-form" id="inlineVipForm">
+              <input type="email" id="inlineVipEmail" placeholder="Enter your email address" required autocomplete="email" />
+              <button type="submit" class="vip-inline-btn" id="inlineVipBtn">Get Release Alerts</button>
+            </form>
+            <p class="vip-inline-status" id="inlineVipStatus" role="status" aria-live="polite"></p>
+            <button type="button" id="audienceBtn" hidden></button>
+          </div>
+        </section>
+
+        <!-- Preview & Highlight Deck -->
+        <section class="section" id="gallerySection" aria-label="Studio Previews">
+          <div class="section-header">
+            <span class="section-label">Studio Previews</span>
+            <span class="section-rule" aria-hidden="true"></span>
+            <button type="button" class="section-action" id="viewAllPhotosBtn">View all</button>
+          </div>
+          <div class="visual-deck" id="visualDeck"></div>
+        </section>
+
+        <!-- Official Socials -->
+        <section class="section" id="socialsSection" aria-label="Official Socials">
+          <div class="section-header">
+            <span class="section-label">Verified Socials</span>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <nav class="social-grid" id="socialGrid" aria-label="Official social platforms"></nav>
+        </section>
+
+        <!-- Studio FAQ -->
+        <section class="section" aria-label="Frequently Asked Questions">
+          <div class="section-header">
+            <span class="section-label">Studio Questions</span>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What is the difference between the VIP and Free pages?</summary>
+              <p>The VIP page hosts full-length studio productions, weekly drops, and direct 1-on-1 chat. The Free page shares SFW-friendly teasers and release schedules.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Where can I watch the VR180 studio releases?</summary>
+              <p>All VR180 and individual clip studio libraries are linked under Studio Libraries &amp; VR180 above, including Fansly, Clips4Sale, and VR platforms.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why join the free backup list?</summary>
+              <p>Social platforms occasionally restrict accounts without warning. Joining the backup list ensures you always have our verified direct links.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Page Details -->
+        <section class="section details-section" aria-label="Page Details">
+          <div class="section-header">
+            <span class="section-label">Verified Directory</span>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+          <div class="details-grid">
+            <div class="detail-item">
+              <strong>All Official Channels</strong>
+              <span>Every link above connects directly to verified studio profiles.</span>
+            </div>
+            <div class="detail-item">
+              <strong>Smooth Mobile Checkout</strong>
+              <span>Built-in browser guide helps open 18+ platforms in Safari or Chrome.</span>
+            </div>
+            <div class="detail-item">
+              <strong>18+ Compliance</strong>
+              <span>External mature platforms are restricted to adults aged 18+.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="hub-footer">
+          <span class="footer-copy">© <span id="yearNow">2026</span> <span id="footerName">Talulah Mae</span></span>
+          <div class="footer-links">
+            <a id="contactLink" href="https://www.instagram.com/talulahmaeswitch" target="_blank" rel="noopener noreferrer">Contact</a>
+            <span aria-hidden="true">·</span>
+            <a href="report.html">Report</a>
+            <span aria-hidden="true">·</span>
+            <a href="privacy.html">Privacy</a>
+            <span aria-hidden="true">·</span>
+            <a href="terms.html">Terms</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 18+ Confirmation Sheet -->
+  <div class="modal-backdrop" id="ageModal" hidden aria-modal="true" role="dialog" aria-labelledby="ageModalTitle">
+    <div class="glass-sheet">
+      <div class="glass-sheet__top">
+        <span class="official-icon official-icon--md official-icon--onlyfans" id="ageModalIcon" aria-hidden="true"></span>
+        <span class="sheet-pill sheet-pill--rose">18+ REQUIRED</span>
+      </div>
+
+      <h3 class="glass-sheet__title" id="ageModalTitle">Adults 18+ Only</h3>
+      <p class="glass-sheet__text">
+        You are about to open an external 18+ studio platform for <strong id="ageModalHandle">@fit_elf_tal</strong>. Please confirm you are 18 or older to continue.
+      </p>
+
+      <div class="glass-sheet__actions">
+        <a class="sheet-btn sheet-btn--primary" id="ageConfirmBtn" href="https://onlyfans.com/fit_elf_tal" target="_blank" rel="noopener noreferrer">
+          <span>I am 18+ · Continue</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </a>
+        <button type="button" class="sheet-btn sheet-btn--ghost" id="ageCancelBtn">Go Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-App Browser Helper -->
+  <div class="dots-pointer" id="dotsPointer" hidden aria-hidden="true">
+    <span>Tap <strong>•••</strong><br />Open in browser</span>
+  </div>
+
+  <div class="modal-backdrop" id="inAppModal" hidden aria-modal="true" role="dialog" aria-labelledby="inAppTitle">
+    <div class="glass-sheet">
+      <div class="glass-sheet__top">
+        <span class="official-icon official-icon--md official-icon--onlyfans" id="inAppIcon" aria-hidden="true"></span>
+        <span class="sheet-pill sheet-pill--blue">OPEN IN BROWSER</span>
+      </div>
+
+      <h3 class="glass-sheet__title" id="inAppTitle">Open in Safari or Chrome</h3>
+      <p class="glass-sheet__text">
+        Social in-app browsers often log you out and block saved cards. Follow two quick steps to open <strong id="inAppHandle">@fit_elf_tal</strong> in your main browser:
+      </p>
+
+      <ol class="guide-steps">
+        <li><span class="step-num">1</span><span>Tap <strong>•••</strong> in the top right corner</span></li>
+        <li><span class="step-num">2</span><span>Select <strong>"Open in external browser"</strong></span></li>
+      </ol>
+
+      <div class="glass-sheet__actions">
+        <button type="button" class="sheet-btn sheet-btn--primary" id="inAppCopyBtn">Copy Page Link</button>
+        <button type="button" class="sheet-btn sheet-btn--ghost" id="inAppCloseBtn">Close</button>
+        <button type="button" class="sheet-sublink" id="inAppContinueBtn">Continue inside app anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP Email Backup Capture Sheet -->
+  <div class="modal-backdrop" id="vipListModal" hidden aria-modal="true" role="dialog" aria-labelledby="vipListTitle">
+    <div class="glass-sheet">
+      <div class="glass-sheet__top">
+        <span class="sheet-pill sheet-pill--rose">VIP BACKUP LIST</span>
+        <button type="button" class="icon-btn icon-btn--sm" id="vipListClose" aria-label="Close">✕</button>
+      </div>
+
+      <h3 class="glass-sheet__title" id="vipListTitle">Never lose our studio links</h3>
+      <p class="glass-sheet__text">
+        Drop your email for new studio release alerts and verified backup links. Unsubscribe anytime.
+      </p>
+
+      <form class="vip-form" id="vipListForm">
+        <input type="email" id="vipEmailInput" class="vip-input" placeholder="Enter your email address" required autocomplete="email" />
+        <button type="submit" class="sheet-btn sheet-btn--primary" id="vipSubmitBtn">Join Free List</button>
+      </form>
+      <p class="vip-form-status" id="vipFormStatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="modal-backdrop" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Preview viewer">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
+    <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="Previous">‹</button>
+    <figure class="lightbox-stage">
+      <img id="lightboxImg" src="assets/preview-1.svg" alt="Preview" />
+      <figcaption class="lightbox-counter" id="lightboxCounter">1 of 4</figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="Next">›</button>
+  </div>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div class="sticky-cta" id="stickyCtaBar" hidden>
+    <div class="sticky-cta__info">
+      <img id="stickyAvatar" src="assets/studio-avatar.svg" alt="" />
+      <div>
+        <strong id="stickyTitle">OnlyFans VIP</strong>
+        <span id="stickyHandle">@fit_elf_tal</span>
+      </div>
+    </div>
+    <a class="sticky-cta__btn" id="stickyBtn" href="https://onlyfans.com/fit_elf_tal" target="_blank" rel="noopener noreferrer">Enter VIP</a>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

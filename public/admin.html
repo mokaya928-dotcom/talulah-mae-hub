@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talulah Mae · Studio Hub Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1a1d21;
+      --muted: #6c7a89;
+      --rose: #9333ea;
+      --rose-light: #78086d;
+      --blue-soft: #faf5ff;
+      --green: #16a34a;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      padding: 26px 18px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .of-mark {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #c026d3, #78086d);
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px;
+      box-shadow: 0 4px 12px rgba(120, 8, 109, 0.28);
+    }
+    .title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); margin-bottom: 16px;
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--rose-light); font-weight: 700; }
+    .login-box { max-width: 420px; margin: 72px auto; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .kpi { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03); }
+    .kpi span { font-size: 11.5px; font-weight: 600; color: var(--muted); display: block; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi strong { font-size: 26px; font-weight: 700; color: var(--text); margin-top: 6px; display: block; }
+    .kpi em { font-style: normal; font-size: 11.5px; color: var(--rose-light); display: block; margin-top: 3px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; margin-top: 12px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      background: #f8fafc; border: 1px solid #d7e0ea;
+      color: var(--text); font-family: inherit; font-size: 13.5px; outline: none;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--rose); background: #fff; box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.12); }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 18px; border-radius: 999px; border: none; cursor: pointer;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      background: linear-gradient(135deg, #c026d3, #78086d); color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 2px 8px rgba(120, 8, 109, 0.25);
+    }
+    .btn-ghost { background: #f1f5f9; border: 1px solid #dbe4ee; color: var(--text); box-shadow: none; }
+    .btn-sm { padding: 7px 13px; font-size: 12px; }
+    .pill-tabs { display: inline-flex; padding: 3px; border-radius: 999px; background: #f1f5f9; border: 1px solid var(--border); }
+    .pill-tab { padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); background: none; border: none; cursor: pointer; }
+    .pill-tab.is-active { background: var(--rose); color: #fff; }
+    .chart { display: flex; align-items: flex-end; gap: 6px; height: 150px; padding-top: 12px; }
+    .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; height: 100%; justify-content: flex-end; }
+    .chart-bars { width: 100%; max-width: 26px; display: flex; align-items: flex-end; gap: 2px; height: 118px; }
+    .chart-bar { flex: 1; border-radius: 4px 4px 2px 2px; min-height: 2px; transition: height 0.3s ease; }
+    .chart-bar--views { background: #e9d5ff; }
+    .chart-bar--clicks { background: linear-gradient(180deg, #c026d3, #78086d); }
+    .chart-lbl { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+    .bar-track { height: 6px; border-radius: 99px; background: #eef2f6; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #c026d3, #e879f9); border-radius: 99px; }
+    .toggle-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: var(--text); cursor: pointer; font-weight: 500; }
+    .toggle-row input { width: auto; accent-color: var(--rose); }
+    .social-editor-row { display: grid; grid-template-columns: 110px 1fr 1fr 1.2fr auto auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+    .social-active { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: var(--text); cursor: pointer; white-space: nowrap; }
+    .social-active input { width: auto; accent-color: var(--rose); }
+    .qr-box { margin-top: 14px; display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); flex-wrap: wrap; }
+    .qr-box img { width: 140px; height: 140px; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 6px; }
+    .utm-out {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: var(--blue-soft); border: 1px solid #e9d5ff;
+      font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; color: #6b21a8;
+    }
+    .audit-item { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px; }
+    .audit-item:last-child { border-bottom: none; }
+    .msg { font-size: 12.5px; color: var(--rose-light); margin-top: 10px; min-height: 18px; font-weight: 600; }
+    .notice { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .g-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+    .g-item img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; display: block; }
+    .g-item input { margin-top: 6px; padding: 7px 9px; font-size: 12px; }
+    .g-item .row { margin-top: 6px; gap: 6px; }
+    .lc-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; }
+    .lc-ok { color: var(--green); } .lc-bad { color: #dc2626; } .lc-warn { color: #d97706; }
+    [hidden] { display: none !important; }
+    @media (max-width: 820px) {
+      .grid-5, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .social-editor-row { grid-template-columns: 1fr; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card login-box" id="loginView">
+      <div class="card-head"><h2>Talulah Mae · Studio Hub</h2></div>
+      <h1 class="title">Private Sign In</h1>
+      <p class="sub">Sign in with your Admin Key or Creator Passcode.</p>
+      <form id="loginForm">
+        <label for="loginTenant">Studio Slug (leave as default for main hub)</label>
+        <input type="text" id="loginTenant" value="talulah-mae" placeholder="talulah-mae" required />
+        <label for="keyInput">Admin Key or Creator Passcode</label>
+        <input type="password" id="keyInput" placeholder="Enter your secret key" required />
+        <div class="row" style="margin-top:16px;">
+          <button type="submit" class="btn" style="width:100%;justify-content:center;">Unlock Dashboard</button>
+        </div>
+        <p class="msg" id="loginMsg"></p>
+      </form>
+    </section>
+
+    <section id="dashView" hidden>
+      <div class="top">
+        <div class="brand-row">
+          <div class="of-mark" aria-hidden="true">TM</div>
+          <div>
+            <h1 class="title">Talulah Mae · Studio Analytics</h1>
+            <p class="sub" id="roleSummary">Signed in</p>
+          </div>
+        </div>
+        <div class="row">
+          <select id="tenantSelect" style="width:auto;min-width:160px;" aria-label="Select studio"></select>
+          <a id="viewLiveLink" href="/" target="_blank" class="btn btn-ghost">View Live Page</a>
+          <button type="button" class="btn btn-ghost" id="refreshBtn">Refresh</button>
+          <button type="button" class="btn btn-ghost" id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="grid-5">
+        <div class="kpi"><span>Page Views</span><strong id="kViews">0</strong></div>
+        <div class="kpi"><span>Unique Visitors</span><strong id="kUniques">0</strong></div>
+        <div class="kpi"><span>Outbound Clicks</span><strong id="kClicks">0</strong></div>
+        <div class="kpi"><span>Click Through Rate</span><strong id="kCtr">0%</strong></div>
+        <div class="kpi"><span>VIP Backup Emails</span><strong id="kLeads">0</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Traffic &amp; Clicks Over Time</h2>
+          <div class="row">
+            <div class="pill-tabs" role="tablist">
+              <button type="button" class="pill-tab is-active" data-range="7d">7 Days</button>
+              <button type="button" class="pill-tab" data-range="30d">30 Days</button>
+              <button type="button" class="pill-tab" data-range="all">All Time</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="downloadReportBtn">Export 30d CSV</button>
+          </div>
+        </div>
+        <div class="chart" id="dailyChart"></div>
+        <p class="notice">Light bars show hub views and plum bars show outbound destination clicks across VIP, Free, Fansly, Clips4Sale, and VR180.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><h2>Clicks by Platform</h2><div id="targetsList"></div></div>
+        <div class="card"><h2>Traffic Sources</h2><div id="sourcesList"></div></div>
+        <div class="card"><h2>Highlight / Clip Campaigns (UTM)</h2><div id="campaignsList"></div></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><h2>Devices</h2><div id="devicesList"></div></div>
+        <div class="card"><h2>Browsers &amp; In App</h2><div id="browsersList"></div></div>
+        <div class="card"><h2>Top Countries</h2><div id="countriesList"></div></div>
+      </div>
+
+      <!-- Highlight / Video Edit Tracking Link Builder -->
+      <div class="card">
+        <div class="card-head"><h2>Highlight &amp; Reel Tracking Link Builder</h2></div>
+        <p class="sub" style="margin-bottom:12px;">Create a unique tracked link for each edited reel, highlight clip, story, or post to see which video drives the most hub views and clicks.</p>
+        <div class="grid-3">
+          <div>
+            <label for="uSource">Platform Source</label>
+            <select id="uSource">
+              <option value="instagram">Instagram</option>
+              <option value="x">X (Twitter)</option>
+              <option value="tiktok">TikTok</option>
+              <option value="snapchat">Snapchat</option>
+              <option value="youtube">YouTube</option>
+              <option value="reddit">Reddit</option>
+              <option value="telegram">Telegram</option>
+            </select>
+          </div>
+          <div>
+            <label for="uMedium">Placement / Video Format</label>
+            <select id="uMedium">
+              <option value="highlight">Highlight / Reel Edit</option>
+              <option value="vr_teaser">VR Teaser Clip</option>
+              <option value="story">Story Link</option>
+              <option value="bio">Profile Bio</option>
+              <option value="x_post">X Video Post</option>
+              <option value="dm">Direct Message</option>
+            </select>
+          </div>
+          <div>
+            <label for="uCampaign">Clip / Highlight Tag</label>
+            <input id="uCampaign" placeholder="ig_reel_01 or vr_highlight_04" />
+          </div>
+        </div>
+        <div class="utm-out" id="utmOutput"></div>
+        <div class="row" style="margin-top:12px;">
+          <button type="button" class="btn btn-sm" id="copyUtmBtn">Copy Tracked Link</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="qrToggleBtn">Generate QR Code</button>
+        </div>
+        <div class="qr-box" id="qrBox" hidden>
+          <img id="qrImg" alt="Studio Hub QR Code" />
+          <div>
+            <p style="font-size:13px;font-weight:600;margin-bottom:4px;">Scannable Tracked QR Code</p>
+            <p class="sub" style="margin:0 0 10px;">Points directly to your tracked link above.</p>
+            <a class="btn btn-ghost btn-sm" id="qrDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" download="studio-hub-qr.png">Open / Save QR PNG</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Page Editor -->
+      <div class="card">
+        <div class="card-head"><h2>Live Studio Hub Editor (No Redeploy Needed)</h2></div>
+        <form id="configForm">
+          <div class="grid-2">
+            <div><label for="fName">Display Name</label><input id="fName" /></div>
+            <div><label for="fHandle">Handle</label><input id="fHandle" /></div>
+            <div><label for="fVipUrl">Primary VIP URL (OnlyFans VIP)</label><input id="fVipUrl" type="url" /></div>
+            <div><label for="fFreeUrl">Secondary Free URL (OnlyFans Free)</label><input id="fFreeUrl" type="url" /></div>
+            <div><label for="fVipCta">Primary CTA Button Text</label><input id="fVipCta" /></div>
+            <div>
+              <label for="fTheme">Theme Preset</label>
+              <select id="fTheme">
+                <option value="studio">Studio Plum (Dark)</option>
+                <option value="rose">Luxury Dark Rose</option>
+                <option value="champagne">Champagne Noir</option>
+                <option value="crimson">Velvet Crimson</option>
+                <option value="violet">Royal Violet</option>
+                <option value="ice">Ice Dark</option>
+                <option value="onlyfans">Clean Light Blue</option>
+                <option value="minimal">Clean Light Minimal</option>
+              </select>
+            </div>
+            <div><label for="fPromo">Optional Promo Banner (leave blank to hide)</label><input id="fPromo" placeholder="New VR180 release live this week" /></div>
+            <div><label for="fPromoStart">Promo shows from (optional)</label><input id="fPromoStart" type="datetime-local" /></div>
+            <div><label for="fPromoEnd">Promo hides after (optional)</label><input id="fPromoEnd" type="datetime-local" /></div>
+          </div>
+          <label for="fBio">SFW Studio Bio (kept clean for IG/TikTok safety)</label>
+          <textarea id="fBio"></textarea>
+
+          <label style="margin-top:16px;">Social Links Manager</label>
+          <div id="socialsEditor"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="addSocialBtn" style="margin-top:6px;">+ Add Social Link</button>
+
+          <label style="margin-top:18px;">SFW Preview Gallery Manager (approved non-explicit photos only)</label>
+          <div class="gallery-grid" id="galleryEditor"></div>
+          <div class="row" style="margin-top:8px;">
+            <label class="btn btn-ghost btn-sm" style="margin:0;cursor:pointer;">+ Upload Photo<input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden /></label>
+            <span class="notice" style="margin:0;">Photos are resized and stripped of location EXIF metadata in your browser before upload.</span>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <label class="toggle-row"><input type="checkbox" id="fAbEnabled" /> Enable 50/50 A/B Split Test</label>
+              <label class="toggle-row"><input type="checkbox" id="fAudienceEnabled" /> Show VIP Backup Email Capture</label>
+            </div>
+            <div>
+              <label class="toggle-row"><input type="checkbox" id="fShowGallery" /> Show Preview Gallery Section</label>
+              <label class="toggle-row"><input type="checkbox" id="fShowSocials" /> Show Social Links Section</label>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:20px;">
+            <button type="submit" class="btn">Publish Live Changes</button>
+            <button type="button" class="btn btn-ghost" id="downloadCsvBtn">Download VIP Emails (CSV)</button>
+            <button type="button" class="btn btn-ghost" id="resetStatsBtn">Reset Analytics</button>
+          </div>
+          <p class="msg" id="saveMsg"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Broken Link Checker</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="linkCheckBtn">Check All Links Now</button>
+        </div>
+        <div id="linkCheckOut"><p class="sub">Tests your VIP, Free, Studio, and social links.</p></div>
+      </div>
+
+      <div class="card" id="agencyCard" hidden>
+        <div class="card-head"><h2>Additional Creator Pages</h2></div>
+        <form id="newTenantForm">
+          <div class="grid-3">
+            <div><label for="nSlug">Creator Slug (lowercase)</label><input id="nSlug" placeholder="partner-studio" required /></div>
+            <div><label for="nPass">Creator Private Passcode (min 8 chars)</label><input id="nPass" type="password" placeholder="Optional creator login" /></div>
+            <div><label for="nDomain">Custom Domain (optional)</label><input id="nDomain" placeholder="talulahstudio.com" /></div>
+          </div>
+          <div class="row" style="margin-top:14px;">
+            <button type="submit" class="btn btn-sm">Create Isolated Tenant</button>
+          </div>
+          <p class="msg" id="tenantMsg"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Recent Security Audit Log</h2></div>
+        <div id="auditList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const KEY_STORE = "studio_admin_token_v1";
+      const TENANT_STORE = "studio_admin_tenant_v1";
+      const loginView = document.getElementById("loginView");
+      const dashView = document.getElementById("dashView");
+
+      let token = sessionStorage.getItem(KEY_STORE) || "";
+      let activeTenant = sessionStorage.getItem(TENANT_STORE) || "talulah-mae";
+      let activeRange = "7d";
+      let currentSocials = [];
+      let currentGallery = [];
+
+      async function api(path, opts = {}) {
+        const sep = path.includes("?") ? "&" : "?";
+        const url = `${path}${sep}tenant=${encodeURIComponent(activeTenant)}`;
+        const res = await fetch(url, {
+          ...opts,
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json",
+            ...(opts.headers || {}),
+          },
+        });
+        if (res.status === 401) throw new Error("Invalid Admin Key or Creator Passcode");
+        if (!res.ok) {
+          let errText = "Request failed (" + res.status + ")";
+          try { const j = await res.json(); if (j.error) errText = j.error; } catch {}
+          throw new Error(errText);
+        }
+        return res;
+      }
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderBars(elId, obj) {
+        const el = document.getElementById(elId);
+        const entries = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        const total = entries.reduce((sum, [, n]) => sum + n, 0);
+        if (!entries.length) {
+          el.innerHTML = '<p class="sub">No events recorded yet.</p>';
+          return;
+        }
+        el.innerHTML = entries.map(([k, v]) => {
+          const pct = total ? Math.round((v / total) * 100) : 0;
+          return `<div class="bar-row"><div class="bar-top"><span>${esc(k)}</span><strong>${v} (${pct}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+        }).join("");
+      }
+
+      function renderChart(series) {
+        const el = document.getElementById("dailyChart");
+        const maxVal = Math.max(1, ...series.map((d) => Math.max(d.views, d.clicks)));
+        el.innerHTML = series.map((d) => {
+          const vh = Math.max(2, Math.round((d.views / maxVal) * 100));
+          const ch = Math.max(2, Math.round((d.clicks / maxVal) * 100));
+          const lbl = d.date.slice(5);
+          return `<div class="chart-col" title="${d.date}: ${d.views} views, ${d.clicks} clicks"><div class="chart-bars"><div class="chart-bar chart-bar--views" style="height:${vh}%"></div><div class="chart-bar chart-bar--clicks" style="height:${ch}%"></div></div><span class="chart-lbl">${lbl}</span></div>`;
+        }).join("");
+      }
+
+      function toLocalInput(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (isNaN(d)) return "";
+        const p = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+      }
+      function fromLocalInput(v) {
+        if (!v) return "";
+        const d = new Date(v);
+        return isNaN(d) ? "" : d.toISOString();
+      }
+
+      function syncGalleryFromEditor() {
+        document.querySelectorAll("#galleryEditor .g-item").forEach((el, i) => {
+          if (currentGallery[i]) currentGallery[i].alt = el.querySelector("input").value.trim();
+        });
+      }
+
+      function renderGalleryEditor() {
+        const wrap = document.getElementById("galleryEditor");
+        if (!currentGallery.length) {
+          wrap.innerHTML = '<p class="sub">No photos yet. Upload one below.</p>';
+          return;
+        }
+        wrap.innerHTML = currentGallery.map((g, i) => `
+          <div class="g-item" data-i="${i}">
+            <img src="${esc(g.src)}" alt="" />
+            <input value="${esc(g.alt)}" placeholder="Caption" />
+            <div class="row">
+              <button type="button" class="btn btn-ghost btn-sm" data-act="left">&larr;</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-act="right">&rarr;</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-act="del">Remove</button>
+            </div>
+          </div>`).join("");
+        wrap.querySelectorAll("[data-act]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            syncGalleryFromEditor();
+            const i = Number(btn.closest(".g-item").dataset.i);
+            const act = btn.dataset.act;
+            if (act === "del") currentGallery.splice(i, 1);
+            if (act === "left" && i > 0) [currentGallery[i - 1], currentGallery[i]] = [currentGallery[i], currentGallery[i - 1]];
+            if (act === "right" && i < currentGallery.length - 1) [currentGallery[i + 1], currentGallery[i]] = [currentGallery[i], currentGallery[i + 1]];
+            renderGalleryEditor();
+          });
+        });
+      }
+
+      function resizeImage(file) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            const max = 1200;
+            const scale = Math.min(1, max / Math.max(img.width, img.height));
+            const c = document.createElement("canvas");
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            c.toBlob((b) => (b ? resolve(b) : reject(new Error("Image conversion failed"))), "image/jpeg", 0.82);
+          };
+          img.onerror = () => reject(new Error("Could not read that image"));
+          img.src = URL.createObjectURL(file);
+        });
+      }
+
+      function renderSocialsEditor() {
+        const wrap = document.getElementById("socialsEditor");
+        const iconOpts = ["instagram", "x", "tiktok", "snapchat", "telegram", "reddit", "youtube", "fansly", "onlyfans", "tip"];
+        wrap.innerHTML = currentSocials.map((s, idx) => `
+          <div class="social-editor-row" data-idx="${idx}">
+            <select data-field="icon">${iconOpts.map((ic) => `<option value="${ic}"${s.icon === ic ? " selected" : ""}>${ic}</option>`).join("")}</select>
+            <input data-field="platform" value="${esc(s.platform)}" placeholder="Platform" />
+            <input data-field="handle" value="${esc(s.handle)}" placeholder="@handle" />
+            <input data-field="url" value="${esc(s.url)}" placeholder="https://..." />
+            <label class="social-active"><input type="checkbox" data-field="active"${s.active !== false ? " checked" : ""} /> Active</label>
+            <button type="button" class="btn btn-ghost btn-sm" data-remove="${idx}">Remove</button>
+          </div>
+        `).join("");
+
+        wrap.querySelectorAll("[data-remove]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentSocials.splice(Number(btn.dataset.remove), 1);
+            renderSocialsEditor();
+          });
+        });
+      }
+
+      function collectSocialsFromEditor() {
+        const rows = document.querySelectorAll("#socialsEditor .social-editor-row");
+        const out = [];
+        rows.forEach((row) => {
+          const icon = row.querySelector('[data-field="icon"]').value;
+          const platform = row.querySelector('[data-field="platform"]').value.trim();
+          const handle = row.querySelector('[data-field="handle"]').value.trim();
+          const url = row.querySelector('[data-field="url"]').value.trim();
+          const active = row.querySelector('[data-field="active"]').checked;
+          if (platform && url) {
+            out.push({ id: icon + "_" + out.length, icon, platform, handle, note: "", url, active });
+          }
+        });
+        return out;
+      }
+
+      function updateUtmPreview() {
+        const base = window.location.origin + (activeTenant === "talulah-mae" ? "/" : `/c/${activeTenant}`);
+        const u = new URL(base);
+        u.searchParams.set("utm_source", document.getElementById("uSource").value);
+        u.searchParams.set("utm_medium", document.getElementById("uMedium").value);
+        const camp = document.getElementById("uCampaign").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+        if (camp) u.searchParams.set("utm_campaign", camp);
+        const finalUrl = u.toString();
+        document.getElementById("utmOutput").textContent = finalUrl;
+        const qrBox = document.getElementById("qrBox");
+        if (qrBox && !qrBox.hidden) {
+          const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(finalUrl)}`;
+          document.getElementById("qrImg").src = qrSrc;
+          document.getElementById("qrDownloadBtn").href = qrSrc;
+        }
+      }
+
+      async function loadDashboard() {
+        const [tenantsRes, statsRes] = await Promise.all([
+          api("/api/admin/tenants"),
+          api(`/api/admin/stats?range=${activeRange}`),
+        ]);
+        const tData = await tenantsRes.json();
+        const data = await statsRes.json();
+        const s = data.stats;
+
+        document.getElementById("roleSummary").textContent = `Role: ${data.role.toUpperCase()} | Tenant: ${data.tenantId}`;
+        document.getElementById("agencyCard").hidden = data.role !== "admin";
+
+        const sel = document.getElementById("tenantSelect");
+        sel.innerHTML = (tData.tenants || [activeTenant])
+          .map((t) => `<option value="${esc(t)}"${t === activeTenant ? " selected" : ""}>${esc(t)}</option>`)
+          .join("");
+        sel.disabled = data.role !== "admin";
+
+        document.getElementById("viewLiveLink").href = activeTenant === "talulah-mae" ? "/" : `/c/${activeTenant}`;
+
+        const ctr = s.views > 0 ? ((s.clicks / s.views) * 100).toFixed(1) : "0.0";
+        document.getElementById("kViews").textContent = s.views;
+        document.getElementById("kUniques").textContent = s.uniques || 0;
+        document.getElementById("kClicks").textContent = s.clicks;
+        document.getElementById("kCtr").textContent = ctr + "%";
+        document.getElementById("kLeads").textContent = data.leadCount;
+
+        renderChart(data.series || []);
+        renderBars("targetsList", s.targets);
+        renderBars("sourcesList", s.sources);
+        renderBars("campaignsList", s.campaigns);
+        renderBars("devicesList", s.devices);
+        renderBars("browsersList", s.browsers);
+        renderBars("countriesList", s.countries);
+
+        const base = window.CREATOR_CONFIG || {};
+        const live = data.config || {};
+        document.getElementById("fName").value = live.profileName || (base.profile && base.profile.name) || "";
+        document.getElementById("fHandle").value = live.profileHandle || (base.profile && base.profile.handle) || "";
+        document.getElementById("fBio").value = live.profileTagline || (base.profile && base.profile.tagline) || "";
+        document.getElementById("fVipUrl").value = live.vipUrl || (base.spotlight && base.spotlight.url) || "";
+        document.getElementById("fFreeUrl").value = live.freeUrl || (base.freeFeed && base.freeFeed.url) || "";
+        document.getElementById("fVipCta").value = live.vipCta || (base.spotlight && base.spotlight.cta) || "";
+        document.getElementById("fTheme").value = live.theme || base.theme || "studio";
+        document.getElementById("fPromo").value = live.promoBanner || "";
+        document.getElementById("fAbEnabled").checked = typeof live.abEnabled === "boolean" ? live.abEnabled : !!(base.abTest && base.abTest.enabled);
+        document.getElementById("fAudienceEnabled").checked = typeof live.audienceEnabled === "boolean" ? live.audienceEnabled : !!(base.audienceChannel && base.audienceChannel.enabled);
+        document.getElementById("fShowGallery").checked = typeof live.showGallery === "boolean" ? live.showGallery : true;
+        document.getElementById("fShowSocials").checked = typeof live.showSocials === "boolean" ? live.showSocials : true;
+
+        currentSocials = Array.isArray(live.socials) ? live.socials : (base.socials || []);
+        renderSocialsEditor();
+        currentGallery = (Array.isArray(live.gallery) && live.gallery.length ? live.gallery : (base.gallery || [])).map((g) => ({ ...g }));
+        renderGalleryEditor();
+        document.getElementById("fPromoStart").value = toLocalInput(live.promoStart);
+        document.getElementById("fPromoEnd").value = toLocalInput(live.promoEnd);
+        updateUtmPreview();
+
+        const auditEl = document.getElementById("auditList");
+        const logs = data.audit || [];
+        auditEl.innerHTML = logs.length
+          ? logs.map((l) => `<div class="audit-item"><span><strong>${esc(l.action)}</strong> (${esc(l.role)}) ${esc(l.detail)}</span><span style="color:var(--muted)">${esc(l.at.slice(0, 16).replace("T", " "))}</span></div>`).join("")
+          : '<p class="sub">No audit events yet.</p>';
+
+        loginView.hidden = true;
+        dashView.hidden = false;
+      }
+
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        activeTenant = document.getElementById("loginTenant").value.trim().toLowerCase() || "talulah-mae";
+        token = document.getElementById("keyInput").value.trim();
+        const msg = document.getElementById("loginMsg");
+        msg.textContent = "Verifying...";
+        try {
+          await loadDashboard();
+          sessionStorage.setItem(KEY_STORE, token);
+          sessionStorage.setItem(TENANT_STORE, activeTenant);
+          msg.textContent = "";
+        } catch (err) {
+          msg.textContent = err.message;
+        }
+      });
+
+      document.getElementById("tenantSelect").addEventListener("change", (e) => {
+        activeTenant = e.target.value;
+        sessionStorage.setItem(TENANT_STORE, activeTenant);
+        loadDashboard();
+      });
+
+      document.querySelectorAll(".pill-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pill-tab").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          activeRange = btn.dataset.range;
+          loadDashboard();
+        });
+      });
+
+      document.getElementById("addSocialBtn").addEventListener("click", () => {
+        currentSocials = collectSocialsFromEditor();
+        currentSocials.push({ id: "custom_" + currentSocials.length, icon: "instagram", platform: "", handle: "", note: "", url: "" });
+        renderSocialsEditor();
+      });
+
+      document.getElementById("configForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("saveMsg");
+        msg.textContent = "Publishing...";
+        syncGalleryFromEditor();
+        try {
+          await api("/api/admin/config", {
+            method: "POST",
+            body: JSON.stringify({
+              profileName: document.getElementById("fName").value.trim(),
+              profileHandle: document.getElementById("fHandle").value.trim(),
+              profileTagline: document.getElementById("fBio").value.trim(),
+              vipUrl: document.getElementById("fVipUrl").value.trim(),
+              freeUrl: document.getElementById("fFreeUrl").value.trim(),
+              vipCta: document.getElementById("fVipCta").value.trim(),
+              theme: document.getElementById("fTheme").value,
+              promoBanner: document.getElementById("fPromo").value.trim(),
+              promoStart: fromLocalInput(document.getElementById("fPromoStart").value),
+              promoEnd: fromLocalInput(document.getElementById("fPromoEnd").value),
+              gallery: currentGallery,
+              abEnabled: document.getElementById("fAbEnabled").checked,
+              audienceEnabled: document.getElementById("fAudienceEnabled").checked,
+              showGallery: document.getElementById("fShowGallery").checked,
+              showSocials: document.getElementById("fShowSocials").checked,
+              socials: collectSocialsFromEditor(),
+            }),
+          });
+          msg.textContent = "Published live immediately.";
+          loadDashboard();
+        } catch (err) {
+          msg.textContent = err.message;
+        }
+      });
+
+      document.getElementById("photoInput").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        e.target.value = "";
+        if (!file) return;
+        const msg = document.getElementById("saveMsg");
+        msg.textContent = "Uploading photo...";
+        try {
+          syncGalleryFromEditor();
+          const blob = await resizeImage(file);
+          const res = await api("/api/admin/upload", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: blob });
+          const data = await res.json();
+          currentGallery.push({ src: data.src, alt: "Studio Preview", pos: "center 20%" });
+          renderGalleryEditor();
+          msg.textContent = "Photo uploaded. Press Publish Live Changes to publish.";
+        } catch (err) {
+          msg.textContent = err.message;
+        }
+      });
+
+      document.getElementById("linkCheckBtn").addEventListener("click", async () => {
+        const out = document.getElementById("linkCheckOut");
+        out.innerHTML = '<p class="sub">Checking...</p>';
+        const base = window.CREATOR_CONFIG || {};
+        const studioUrls = (base.studios || []).map((st) => ({ label: st.name, url: st.url }));
+        const urls = [
+          { label: "OnlyFans VIP", url: document.getElementById("fVipUrl").value.trim() },
+          { label: "OnlyFans Free", url: document.getElementById("fFreeUrl").value.trim() },
+        ]
+          .concat(studioUrls)
+          .concat(collectSocialsFromEditor().map((s) => ({ label: s.platform, url: s.url })));
+        try {
+          const res = await api("/api/admin/linkcheck", { method: "POST", body: JSON.stringify({ urls }) });
+          const data = await res.json();
+          const cls = { ok: "lc-ok", broken: "lc-bad", invalid: "lc-bad", unverified: "lc-warn" };
+          const name = { ok: "Working", broken: "Broken", invalid: "Invalid", unverified: "Unverified" };
+          out.innerHTML = data.results.map((r) => `<div class="lc-row"><span>${esc(r.label)}<br><small style="color:var(--muted)">${esc(r.note)}${r.code ? " (" + r.code + ")" : ""}</small></span><strong class="${cls[r.status]}">${name[r.status]}</strong></div>`).join("");
+        } catch (err) {
+          out.innerHTML = `<p class="sub">${esc(err.message)}</p>`;
+        }
+      });
+
+      document.getElementById("newTenantForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("tenantMsg");
+        msg.textContent = "Creating tenant...";
+        try {
+          const res = await api("/api/admin/tenants", {
+            method: "POST",
+            body: JSON.stringify({
+              slug: document.getElementById("nSlug").value.trim(),
+              creatorPasscode: document.getElementById("nPass").value.trim(),
+              customDomain: document.getElementById("nDomain").value.trim(),
+            }),
+          });
+          const data = await res.json();
+          activeTenant = data.slug;
+          sessionStorage.setItem(TENANT_STORE, activeTenant);
+          msg.textContent = `Created tenant "${data.slug}".`;
+          document.getElementById("newTenantForm").reset();
+          loadDashboard();
+        } catch (err) {
+          msg.textContent = err.message;
+        }
+      });
+
+      ["uSource", "uMedium", "uCampaign"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateUtmPreview);
+      });
+
+      document.getElementById("copyUtmBtn").addEventListener("click", async () => {
+        const text = document.getElementById("utmOutput").textContent;
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyUtmBtn").textContent = "Copied!";
+        setTimeout(() => { document.getElementById("copyUtmBtn").textContent = "Copy Tracked Link"; }, 1800);
+      });
+
+      document.getElementById("qrToggleBtn").addEventListener("click", () => {
+        const box = document.getElementById("qrBox");
+        box.hidden = !box.hidden;
+        document.getElementById("qrToggleBtn").textContent = box.hidden ? "Generate QR Code" : "Hide QR Code";
+        if (!box.hidden) updateUtmPreview();
+      });
+
+      async function downloadCsv(endpoint, filename) {
+        const res = await api(endpoint);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById("downloadCsvBtn").addEventListener("click", () => downloadCsv("/api/admin/leads.csv", `${activeTenant}-vip-fans.csv`));
+      document.getElementById("downloadReportBtn").addEventListener("click", () => downloadCsv("/api/admin/report.csv", `${activeTenant}-30d-report.csv`));
+
+      document.getElementById("resetStatsBtn").addEventListener("click", async () => {
+        if (!confirm("Reset all server side analytics? This action is logged.")) return;
+        await api("/api/admin/reset", { method: "POST" });
+        await loadDashboard();
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", loadDashboard);
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem(KEY_STORE);
+        token = "";
+        dashView.hidden = true;
+        loginView.hidden = false;
+      });
+
+      if (token) {
+        loadDashboard().catch(() => {
+          sessionStorage.removeItem(KEY_STORE);
+          token = "";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

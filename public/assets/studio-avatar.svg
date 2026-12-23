@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Talulah Mae placeholder portrait">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a1230"/>
+      <stop offset="55%" stop-color="#190c1e"/>
+      <stop offset="100%" stop-color="#0d0810"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="34%" r="60%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#e879f9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg)"/>
+  <rect width="240" height="240" fill="url(#glow)"/>
+  <circle cx="120" cy="92" r="36" fill="#f5d0fe" fill-opacity="0.22"/>
+  <path d="M52 214c10-42 36-64 68-64s58 22 68 64Z" fill="#f5d0fe" fill-opacity="0.16"/>
+  <text x="120" y="128" text-anchor="middle" fill="#f5d0fe" fill-opacity="0.72" font-family="Georgia, serif" font-size="52" font-weight="600">TM</text>
+</svg>
