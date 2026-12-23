@@ -10,26 +10,84 @@
   const AB_STORAGE_KEY = "studio_ab_variant_v1";
 
   const THEME_PRESETS = {
-    studio: { light: "#f5d0fe", mid: "#e879f9", accent: "#a21caf", mode: "dark" },
+    onlyfans: { light: "#0095d9", mid: "#33c0f5", accent: "#00aff0", mode: "light" },
+    minimal: { light: "#d6286e", mid: "#e03a7e", accent: "#c92366", mode: "light" },
     rose: { light: "#f9dae6", mid: "#ea9bb8", accent: "#e03a7e", mode: "dark" },
     champagne: { light: "#f6e4c8", mid: "#d9b37c", accent: "#c79652", mode: "dark" },
     crimson: { light: "#ffd6dc", mid: "#f08094", accent: "#d91e49", mode: "dark" },
     violet: { light: "#eadbff", mid: "#c099ff", accent: "#8c52ff", mode: "dark" },
     ice: { light: "#d6f2ff", mid: "#7cd4ff", accent: "#00aff0", mode: "dark" },
-    onlyfans: { light: "#0095d9", mid: "#33c0f5", accent: "#00aff0", mode: "light" },
-    minimal: { light: "#d6286e", mid: "#e03a7e", accent: "#c92366", mode: "light" },
   };
 
+  /**
+   * Authentic Official Brand Marks
+   */
   const BRAND_SVGS = {
-    onlyfans: `<svg viewBox="0 0 48 48" fill="none"><path d="M21.2 10C13.91 10 8 15.91 8 23.2C8 30.49 13.91 36.4 21.2 36.4C28.49 36.4 34.4 30.49 34.4 23.2C34.4 15.91 28.49 10 21.2 10ZM21.2 28.9C18.05 28.9 15.5 26.35 15.5 23.2C15.5 20.05 18.05 17.5 21.2 17.5C24.35 17.5 26.9 20.05 26.9 23.2C26.9 26.35 24.35 28.9 21.2 28.9Z" fill="#FFFFFF"/><path d="M28.8 18.6L31.4 10.6H41.5C40.1 14.9 37.2 17.6 33.1 18.4L31.2 24.1H38.5C36.8 28.3 33.6 30.8 29.2 31.3L27.5 36.4H21.2L26.2 20.9C27.1 19.7 27.9 19 28.8 18.6Z" fill="#FFFFFF" fill-opacity="0.94"/></svg>`,
-    fansly: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7 3.3c0 5.8-7 10.2-7 10.2Z" fill="#FFFFFF" fill-opacity="0.24"/></svg>`,
-    clip: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><polygon points="10 9.5 15.5 12 10 14.5 10 9.5" fill="#FFFFFF"/></svg>`,
-    vr: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="3.5"/><path d="M9.5 17 12 14l2.5 3"/><circle cx="8" cy="12" r="1.5" fill="#FFFFFF"/><circle cx="16" cy="12" r="1.5" fill="#FFFFFF"/></svg>`,
-    instagram: `<svg viewBox="0 0 24 24" fill="none"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" stroke="#FFFFFF" stroke-width="2.1"/><circle cx="12" cy="12" r="4.3" stroke="#FFFFFF" stroke-width="2.1"/><circle cx="17.4" cy="6.6" r="1.25" fill="#FFFFFF"/></svg>`,
-    tiktok: `<svg viewBox="0 0 32 32" fill="none"><path d="M22.9 10.3a5.8 5.8 0 0 1-3.5-5.3V4.4h-3.6v15.4a3.3 3.3 0 1 1-3.3-3.3c.34 0 .66.05.97.14v-3.7a7 7 0 0 0-.97-.07 6.95 6.95 0 1 0 6.95 6.95V12.2a9.3 9.3 0 0 0 5.45 1.75v-3.5a5.9 5.9 0 0 1-2-.15Z" fill="#25F4EE" transform="translate(-1.1 -0.9)"/><path d="M22.9 10.3a5.8 5.8 0 0 1-3.5-5.3V4.4h-3.6v15.4a3.3 3.3 0 1 1-3.3-3.3c.34 0 .66.05.97.14v-3.7a7 7 0 0 0-.97-.07 6.95 6.95 0 1 0 6.95 6.95V12.2a9.3 9.3 0 0 0 5.45 1.75v-3.5a5.9 5.9 0 0 1-2-.15Z" fill="#FE2C55" transform="translate(1.1 0.9)"/><path d="M22.9 10.3a5.8 5.8 0 0 1-3.5-5.3V4.4h-3.6v15.4a3.3 3.3 0 1 1-3.3-3.3c.34 0 .66.05.97.14v-3.7a7 7 0 0 0-.97-.07 6.95 6.95 0 1 0 6.95 6.95V12.2a9.3 9.3 0 0 0 5.45 1.75v-3.5a5.9 5.9 0 0 1-2-.15Z" fill="#FFFFFF"/></svg>`,
-    snapchat: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4.8C11.9 4.8 9 7.6 9 11.9c0 1.2.15 2.4.3 3.1-.7.25-1.5.15-2.05.6-.5.45-.3 1.35.5 1.65.9.35 1.6.55 1.45 1.25-.45 1.85-2.1 3.25-4.15 3.7-.65.15-.75.95-.25 1.3 1.1.7 2.55 1 3.7 1.1.25.65.4 1.45 1.05 1.65.95.25 2-.15 3.15-.15 1.15 0 2.05.8 3.3.8s2.15-.8 3.3-.8c1.15 0 2.2.4 3.15.15.65-.2.8-1 1.05-1.65 1.15-.1 2.6-.4 3.7-1.1.5-.35.4-1.15-.25-1.3-2.05-.45-3.7-1.85-4.15-3.7-.15-.7.55-.9 1.45-1.25.8-.3 1-1.2.5-1.65-.55-.45-1.35-.35-2.05-.6.15-.7.3-1.9.3-3.1C23 7.6 20.1 4.8 16 4.8Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
-    x: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>`,
-    telegram: `<svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M21.2 4.3 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.1.9.8.9.5 0 .8-.2 1.1-.5l2.7-2.6 5.6 4.1c1 .6 1.8.3 2-.9l3.6-17c.3-1.5-.6-2.1-1.8-1.6ZM9.4 13.7l9.7-6.1c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-2-4.7Z"/></svg>`,
+    onlyfans: `
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21.2 10C13.91 10 8 15.91 8 23.2C8 30.49 13.91 36.4 21.2 36.4C28.49 36.4 34.4 30.49 34.4 23.2C34.4 15.91 28.49 10 21.2 10ZM21.2 28.9C18.05 28.9 15.5 26.35 15.5 23.2C15.5 20.05 18.05 17.5 21.2 17.5C24.35 17.5 26.9 20.05 26.9 23.2C26.9 26.35 24.35 28.9 21.2 28.9Z" fill="#FFFFFF"/>
+        <path d="M28.8 18.6L31.4 10.6H41.5C40.1 14.9 37.2 17.6 33.1 18.4L31.2 24.1H38.5C36.8 28.3 33.6 30.8 29.2 31.3L27.5 36.4H21.2L26.2 20.9C27.1 19.7 27.9 19 28.8 18.6Z" fill="#FFFFFF" fill-opacity="0.94"/>
+      </svg>
+    `,
+    fansly: `
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.2 26.2C16.2 26.2 6.8 20.2 5.4 13.3C4.6 9.4 7.4 6.2 11 6.2C13.3 6.2 15.1 7.4 16.2 9.2C17.3 7.4 19.1 6.2 21.4 6.2C25 6.2 27.8 9.4 27 13.3C25.6 20.2 16.2 26.2 16.2 26.2Z" fill="#FFFFFF" fill-opacity="0.22"/>
+        <path d="M12.5 22.8c-3.5-2.6-6.2-5.9-6.6-9.4-.4-3.3 1.9-5.8 4.9-5.8 2.1 0 3.7 1.1 4.7 2.8 1-1.7 2.6-2.8 4.7-2.8 3 0 5.3 2.5 4.9 5.8-.3 2.8-2 5.4-4.5 7.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 11.4c2.8-.6 5.6.4 6.9 2.3m-5.6 1.5c2.2-.3 4.3.5 5.3 1.9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    `,
+    clips4sale: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="5" width="18" height="14" rx="3.2" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M3.5 9.2h17" stroke="#FFFFFF" stroke-width="1.8"/>
+        <path d="M7.5 5.3 10 9.2M13.2 5.3l2.5 3.9" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+        <polygon points="10.2,11.6 15.4,14.3 10.2,17" fill="#FFFFFF"/>
+      </svg>
+    `,
+    vr_slr: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4.5 7.5h15A2.5 2.5 0 0 1 22 10v4.8a2.5 2.5 0 0 1-2.5 2.5h-3.6c-.8 0-1.5-.4-1.9-1.1l-.8-1.4a1.4 1.4 0 0 0-2.4 0l-.8 1.4c-.4.7-1.1 1.1-1.9 1.1H4.5A2.5 2.5 0 0 1 2 14.8V10a2.5 2.5 0 0 1 2.5-2.5Z" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="8" cy="12" r="1.7" fill="#FFFFFF"/>
+        <circle cx="16" cy="12" r="1.7" fill="#FFFFFF"/>
+      </svg>
+    `,
+    vr: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2.4" y="7" width="19.2" height="10" rx="3.4" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M9.4 17 12 13.8 14.6 17" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="8.1" cy="11.8" r="1.4" fill="#38BDF8"/>
+        <circle cx="15.9" cy="11.8" r="1.4" fill="#38BDF8"/>
+      </svg>
+    `,
+    instagram: `
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" stroke="#FFFFFF" stroke-width="2.1"/>
+        <circle cx="12" cy="12" r="4.3" stroke="#FFFFFF" stroke-width="2.1"/>
+        <circle cx="17.4" cy="6.6" r="1.25" fill="#FFFFFF"/>
+      </svg>
+    `,
+    tiktok: `
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.9 10.3a5.8 5.8 0 0 1-3.5-5.3V4.4h-3.6v15.4a3.3 3.3 0 1 1-3.3-3.3c.34 0 .66.05.97.14v-3.7a7 7 0 0 0-.97-.07 6.95 6.95 0 1 0 6.95 6.95V12.2a9.3 9.3 0 0 0 5.45 1.75v-3.5a5.9 5.9 0 0 1-2-.15Z" fill="#25F4EE" transform="translate(-1.1 -0.9)"/>
+        <path d="M22.9 10.3a5.8 5.8 0 0 1-3.5-5.3V4.4h-3.6v15.4a3.3 3.3 0 1 1-3.3-3.3c.34 0 .66.05.97.14v-3.7a7 7 0 0 0-.97-.07 6.95 6.95 0 1 0 6.95 6.95V12.2a9.3 9.3 0 0 0 5.45 1.75v-3.5a5.9 5.9 0 0 1-2-.15Z" fill="#FE2C55" transform="translate(1.1 0.9)"/>
+        <path d="M22.9 10.3a5.8 5.8 0 0 1-3.5-5.3V4.4h-3.6v15.4a3.3 3.3 0 1 1-3.3-3.3c.34 0 .66.05.97.14v-3.7a7 7 0 0 0-.97-.07 6.95 6.95 0 1 0 6.95 6.95V12.2a9.3 9.3 0 0 0 5.45 1.75v-3.5a5.9 5.9 0 0 1-2-.15Z" fill="#FFFFFF"/>
+      </svg>
+    `,
+    snapchat: `
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4.8C11.9 4.8 9 7.6 9 11.9c0 1.2.15 2.4.3 3.1-.7.25-1.5.15-2.05.6-.5.45-.3 1.35.5 1.65.9.35 1.6.55 1.45 1.25-.45 1.85-2.1 3.25-4.15 3.7-.65.15-.75.95-.25 1.3 1.1.7 2.55 1 3.7 1.1.25.65.4 1.45 1.05 1.65.95.25 2-.15 3.15-.15 1.15 0 2.05.8 3.3.8s2.15-.8 3.3-.8c1.15 0 2.2.4 3.15.15.65-.2.8-1 1.05-1.65 1.15-.1 2.6-.4 3.7-1.1.5-.35.4-1.15-.25-1.3-2.05-.45-3.7-1.85-4.15-3.7-.15-.7.55-.9 1.45-1.25.8-.3 1-1.2.5-1.65-.55-.45-1.35-.35-2.05-.6.15-.7.3-1.9.3-3.1C23 7.6 20.1 4.8 16 4.8Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+    `,
+    x: `
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/>
+      </svg>
+    `,
+    telegram: `
+      <svg viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21.2 4.3 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.1.9.8.9.5 0 .8-.2 1.1-.5l2.7-2.6 5.6 4.1c1 .6 1.8.3 2-.9l3.6-17c.3-1.5-.6-2.1-1.8-1.6ZM9.4 13.7l9.7-6.1c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.4-2-4.7Z"/>
+      </svg>
+    `,
     tip: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`,
     youtube: `<svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>`,
     reddit: `<svg viewBox="0 0 24 24" fill="#FFFFFF"><circle cx="12" cy="13.5" r="7.2" fill="#FFFFFF"/><circle cx="9.4" cy="13" r="1.15" fill="#FF4500"/><circle cx="14.6" cy="13" r="1.15" fill="#FF4500"/><path d="M9.5 16c1.5 1.1 3.5 1.1 5 0" stroke="#FF4500" stroke-width="1.3" stroke-linecap="round" fill="none"/><circle cx="18.2" cy="6.2" r="1.4" fill="#FFFFFF"/><path d="M12 6.3 13.3 3.5l3.7.8" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
@@ -78,7 +136,7 @@
       const u = new URL(rawUrl);
       const incoming = new URLSearchParams(window.location.search);
       u.searchParams.set("utm_source", detectTrafficSource());
-      u.searchParams.set("utm_medium", incoming.get("utm_medium") || medium || "studio_hub");
+      u.searchParams.set("utm_medium", incoming.get("utm_medium") || medium || "bio_hub");
       if (cfg.abTest && cfg.abTest.enabled) {
         u.searchParams.set("utm_content", `variant_${activeVariant.toLowerCase()}`);
       }
@@ -120,9 +178,7 @@
           keepalive: true,
         }).catch(() => {});
       }
-    } catch {
-      // Static mode fallback
-    }
+    } catch {}
   }
 
   async function loadLiveOverrides() {
@@ -148,19 +204,15 @@
       if (live.vipUrl) cfg.spotlight.url = live.vipUrl;
       if (live.vipCta) cfg.spotlight.cta = live.vipCta;
       if (live.freeUrl && cfg.freeFeed) cfg.freeFeed.url = live.freeUrl;
-      if (typeof live.audienceEnabled === "boolean" && cfg.audienceChannel) {
-        cfg.audienceChannel.enabled = live.audienceEnabled;
-      }
+      if (typeof live.audienceEnabled === "boolean" && cfg.audienceChannel) cfg.audienceChannel.enabled = live.audienceEnabled;
       if (Array.isArray(live.socials) && live.socials.length > 0) cfg.socials = live.socials;
-    } catch {
-      // Ignore offline/static
-    }
+    } catch {}
   }
 
   function applyThemePreset() {
-    const preset = THEME_PRESETS[cfg.theme] || THEME_PRESETS.studio;
+    const preset = THEME_PRESETS[cfg.theme] || THEME_PRESETS.onlyfans;
     const root = document.documentElement;
-    root.setAttribute("data-theme-mode", preset.mode || "dark");
+    root.setAttribute("data-theme-mode", preset.mode || "light");
     root.style.setProperty("--rose-light", preset.light);
     root.style.setProperty("--rose-mid", preset.mid);
     root.style.setProperty("--rose-accent", preset.accent);
@@ -210,11 +262,13 @@
 
     const gateImg = document.getElementById("gateImg");
     if (gateImg) {
-      gateImg.src = eg.photo || p.heroImage || "assets/studio-avatar.svg";
-      gateImg.alt = eg.title || p.name || "Studio";
+      gateImg.src = eg.photo || p.heroImage;
+      gateImg.alt = eg.title || p.name;
+      if (eg.photoPosition) gateImg.style.objectPosition = eg.photoPosition;
     }
+
     const gateName = document.getElementById("gateName");
-    if (gateName) gateName.textContent = eg.title || p.name || "Talulah Mae";
+    if (gateName) gateName.textContent = eg.title || p.name;
 
     const gateSub = document.getElementById("gateSub");
     if (gateSub && eg.subtitle) gateSub.textContent = eg.subtitle;
@@ -260,10 +314,13 @@
     const heroPos = (variantCfg && variantCfg.heroPosition) || p.heroPosition;
 
     document.title = p.name;
-    document.getElementById("badgeText").textContent = p.badgeText || "Official Studio Hub";
+    document.getElementById("badgeText").textContent = p.badgeText || "Official Page";
 
     const coverImg = document.getElementById("heroCoverImg");
-    if (coverImg && p.coverImage) coverImg.src = p.coverImage;
+    if (coverImg && p.coverImage) {
+      coverImg.src = p.coverImage;
+      if (p.coverPosition) coverImg.style.objectPosition = p.coverPosition;
+    }
 
     const heroImg = document.getElementById("heroImg");
     heroImg.src = heroSrc;
@@ -315,7 +372,7 @@
         .join('<span aria-hidden="true">·</span>');
     }
 
-    // Secondary Free Page Strip
+    // Secondary Free OnlyFans Panel
     const f = cfg.freeFeed;
     const freeCard = document.getElementById("freeFeedCard");
     if (freeCard && f && f.enabled) {
@@ -332,6 +389,7 @@
       document.getElementById("freeFeedBadge").textContent = f.badge || "FREE PAGE";
       document.getElementById("freeFeedTitle").textContent = f.title || "OnlyFans Free";
       document.getElementById("freeFeedDesc").textContent = f.description || "";
+      document.getElementById("freeFeedHandle").textContent = f.handle || "";
       document.getElementById("freeFeedCta").textContent = `${f.cta || "Follow Free"} ↗`;
     } else if (freeCard) {
       freeCard.hidden = true;
@@ -400,7 +458,7 @@
 
       const top = document.createElement("div");
       top.className = "studio-tile__top";
-      top.appendChild(makeIcon(studio.icon || "clip"));
+      top.appendChild(makeIcon(studio.icon || "clips4sale"));
 
       const tag = document.createElement("span");
       tag.className = "studio-tile__tag";
@@ -417,7 +475,7 @@
       tile.appendChild(top);
       tile.appendChild(meta);
       bindSpecular(tile);
-      bindAgeGate(tile, studio.id, studio.icon || "clip", studio.handle || studio.name);
+      bindAgeGate(tile, studio.id, studio.icon || "clips4sale", studio.handle || studio.name);
       grid.appendChild(tile);
     });
   }
@@ -452,7 +510,27 @@
     grid.innerHTML = "";
 
     const quickStrip = document.getElementById("quickSocialIcons");
-    if (quickStrip) quickStrip.innerHTML = "";
+    if (quickStrip) {
+      quickStrip.innerHTML = "";
+      // Put OnlyFans VIP, Fansly, and active socials into the quick floating dock
+      const dockItems = [
+        { id: "onlyfans_vip", label: "OnlyFans VIP", url: cfg.spotlight.url, icon: "onlyfans", gated: true, handle: cfg.spotlight.handle },
+        { id: "fansly", label: "Fansly", url: (cfg.studios.find((x) => x.id === "fansly") || {}).url || "", icon: "fansly", gated: true, handle: "@fitelftal" },
+      ];
+      dockItems.forEach((d) => {
+        if (!d.url) return;
+        const a = document.createElement("a");
+        a.className = "quick-icon-link";
+        a.href = buildTrackedUrl(d.url, "quick_dock");
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.title = d.label;
+        a.setAttribute("aria-label", d.label);
+        a.appendChild(makeIcon(d.icon, "official-icon--dock"));
+        bindAgeGate(a, d.id, d.icon, d.handle);
+        quickStrip.appendChild(a);
+      });
+    }
 
     cfg.socials
       .filter((item) => item.active !== false)
@@ -502,7 +580,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Visual Preview Deck + Lightbox
+     Asymmetric Lookbook Grid + Lightbox
      ------------------------------------------------------------------------ */
   let activePhotoIdx = 0;
   let touchStartX = 0;
@@ -520,7 +598,7 @@
     cfg.gallery.slice(0, 2).forEach((photo, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "deck-photo";
+      btn.className = idx === 0 ? "lookbook-feature" : "lookbook-tile";
       btn.setAttribute("aria-label", `View ${photo.alt}`);
 
       const img = document.createElement("img");
@@ -542,12 +620,15 @@
     deck.appendChild(createVaultTile());
 
     const viewAll = document.getElementById("viewAllPhotosBtn");
-    if (viewAll) viewAll.onclick = () => openLightbox(0);
+    if (viewAll) {
+      viewAll.textContent = `View all ${cfg.gallery.length}`;
+      viewAll.onclick = () => openLightbox(0);
+    }
   }
 
   function createVaultTile() {
     const vault = document.createElement("a");
-    vault.className = "deck-vault";
+    vault.className = "lookbook-vault";
     vault.href = buildTrackedUrl(cfg.spotlight.url, "vault_card");
     vault.target = "_blank";
     vault.rel = "noopener noreferrer";
@@ -557,9 +638,9 @@
         <span class="deck-vault__scrim"></span>
       </span>
       <span class="deck-vault__body">
-        <span class="deck-vault__tag">${LOCK_SVG}<span>VIP VAULT</span></span>
-        <strong class="deck-vault__title">Full Archive</strong>
-        <span class="deck-vault__cta">Unlock ↗</span>
+        <span class="deck-vault__tag">${LOCK_SVG}<span>MEMBERS</span></span>
+        <strong class="deck-vault__title">Full Collection</strong>
+        <span class="deck-vault__cta">View More ↗</span>
       </span>
     `;
     bindAgeGate(vault, "vault_card", cfg.spotlight.icon, cfg.spotlight.handle);
@@ -610,9 +691,6 @@
     }
   }, { passive: true });
 
-  /* ------------------------------------------------------------------------
-     VIP Email Backup Capture
-     ------------------------------------------------------------------------ */
   function closeVipListModal() {
     vipListModal.hidden = true;
     document.body.style.overflow = "";
@@ -641,7 +719,7 @@
           });
         }
         sendServerEvent("click", "audience_channel");
-        status.textContent = "You are on the studio backup list.";
+        status.textContent = "You are on the VIP backup list.";
         input.value = "";
       } catch {
         status.textContent = "Could not save right now, please try again.";
@@ -652,9 +730,6 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     In-App Browser Breakout + 18+ Check
-     ------------------------------------------------------------------------ */
   function isInAppBrowser() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("preview") === "inapp") return true;

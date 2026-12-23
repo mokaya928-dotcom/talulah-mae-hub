@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#e879f9"/>
-      <stop offset="1" stop-color="#78086d"/>
+      <stop stop-color="#18C4FF"/>
+      <stop offset="1" stop-color="#0095D9"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#0d080f"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#g)" stroke-width="2.5"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f5d0fe" font-family="Georgia, serif" font-size="32" font-weight="600">T</text>
+  <rect width="64" height="64" rx="16" fill="#f4f7fa"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#0095D9" font-family="Georgia, serif" font-size="34" font-weight="600">T</text>
 </svg>

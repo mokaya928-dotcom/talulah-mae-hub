@@ -16,9 +16,9 @@
       --border: #e2e8f0;
       --text: #1a1d21;
       --muted: #6c7a89;
-      --rose: #9333ea;
-      --rose-light: #78086d;
-      --blue-soft: #faf5ff;
+      --rose: #00aff0;
+      --rose-light: #0095d9;
+      --blue-soft: #e6f7fe;
       --green: #16a34a;
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
     }
@@ -249,14 +249,13 @@
             <div>
               <label for="fTheme">Theme Preset</label>
               <select id="fTheme">
-                <option value="studio">Studio Plum (Dark)</option>
+                <option value="onlyfans">OnlyFans Blue (Light)</option>
+                <option value="minimal">Clean Light Minimal</option>
                 <option value="rose">Luxury Dark Rose</option>
                 <option value="champagne">Champagne Noir</option>
                 <option value="crimson">Velvet Crimson</option>
                 <option value="violet">Royal Violet</option>
                 <option value="ice">Ice Dark</option>
-                <option value="onlyfans">Clean Light Blue</option>
-                <option value="minimal">Clean Light Minimal</option>
               </select>
             </div>
             <div><label for="fPromo">Optional Promo Banner (leave blank to hide)</label><input id="fPromo" placeholder="New VR180 release live this week" /></div>
@@ -553,7 +552,7 @@
         document.getElementById("fVipUrl").value = live.vipUrl || (base.spotlight && base.spotlight.url) || "";
         document.getElementById("fFreeUrl").value = live.freeUrl || (base.freeFeed && base.freeFeed.url) || "";
         document.getElementById("fVipCta").value = live.vipCta || (base.spotlight && base.spotlight.cta) || "";
-        document.getElementById("fTheme").value = live.theme || base.theme || "studio";
+        document.getElementById("fTheme").value = live.theme || base.theme || "onlyfans";
         document.getElementById("fPromo").value = live.promoBanner || "";
         document.getElementById("fAbEnabled").checked = typeof live.abEnabled === "boolean" ? live.abEnabled : !!(base.abTest && base.abTest.enabled);
         document.getElementById("fAudienceEnabled").checked = typeof live.audienceEnabled === "boolean" ? live.audienceEnabled : !!(base.audienceChannel && base.audienceChannel.enabled);

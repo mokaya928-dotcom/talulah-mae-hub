@@ -219,7 +219,7 @@ function cleanUrl(v) {
 
 function cleanImgSrc(v) {
   const s = cleanStr(v, 500).trim();
-  return /^(assets\/|\/media\/|https:\/\/)/.test(s) ? s : "";
+  return /^(assets\/|images\/|\/media\/|https:\/\/)/.test(s) ? s : "";
 }
 
 function cleanIso(v) {
