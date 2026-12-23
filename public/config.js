@@ -28,8 +28,8 @@ window.CREATOR_CONFIG = {
     enabled: false,
     variants: {
       A: {
-        label: "Studio Pink",
-        heroImage: "images/theswitchcouple_1796241104_4043484694623183517_65693884057.jpg",
+        label: "Lakeside Portrait",
+        heroImage: "images/talulah-lake-fit.jpg",
         heroPosition: "center 16%",
         cta: "Unlock VIP Access",
       },
@@ -50,8 +50,8 @@ window.CREATOR_CONFIG = {
     tagline: "Real couple energy, late night sets, and everything way too wild for Instagram 👀 Come play with us inside.",
     coverImage: "images/theswitchcouple_1793123503_4017332236407675737_65693884057.jpg",
     coverPosition: "center 22%",
-    heroImage: "images/theswitchcouple_1796241104_4043484694623183517_65693884057.jpg",
-    heroPosition: "center 18%",
+    heroImage: "images/talulah-lake-fit.jpg",
+    heroPosition: "center 16%",
   },
 
   spotlight: {
@@ -60,8 +60,8 @@ window.CREATOR_CONFIG = {
     badge: "ALL ACCESS · VIP",
     title: "OnlyFans VIP",
     handle: "@fit_elf_tal",
-    description: "Full uncensored videos, our real couple sessions, weekly drops & 1-on-1 DMs directly with me 🔥",
-    highlights: ["Full Videos", "Couple Sessions", "1-on-1 Chat"],
+    description: "Daily uncensored drops, free videos on the wall, and 2 brand-new videos every week 🔥 Keep renew on for a free video of your choice — or pick any labeled clip inside to watch right away.",
+    highlights: ["Daily Posts", "2x Weekly Videos", "Free Rebill Video"],
     cta: "Unlock VIP Access",
     url: "https://onlyfans.com/fit_elf_tal",
     vaultTeaser: "images/talulah-robe.jpg",
@@ -74,24 +74,24 @@ window.CREATOR_CONFIG = {
     badge: "START FREE",
     title: "OnlyFans Free",
     handle: "@naughtytalulah",
-    description: "Not ready for VIP? Jump in free for teasers, previews & individual clip drops.",
+    description: "Jump in free for teasers, previews & instant PPV clip drops.",
     cta: "Join Free",
-    url: "https://onlyfans.com/naughtytalulah/c75",
+    url: "https://onlyfans.com/naughtytalulah/c82",
     icon: "onlyfans",
   },
 
   studioHighlights: [
     {
-      title: "Full Uncensored Videos",
-      note: "Real couple chemistry with zero cuts—posted straight to VIP every week.",
+      title: "2 New Videos Every Week",
+      note: "Daily posts plus free videos right on the wall inside VIP.",
     },
     {
-      title: "Up-Close VR180",
-      note: "Put your headset on and step right into the room with us in 180° VR.",
+      title: "Free Video With Renew On",
+      note: "Keep rebill active and pick any bonus video of your choice for free.",
     },
     {
-      title: "Private 1-on-1 Chat",
-      note: "Message me directly, request custom scenes, and get first dibs on new sets.",
+      title: "Easy Labeled Clip Menu",
+      note: "Organized by mood & theme so you can unlock what you want instantly.",
     },
   ],
 
@@ -116,8 +116,8 @@ window.CREATOR_CONFIG = {
       note: "Own our hottest individual scenes anytime—no subscription needed",
       url: "https://www.clips4sale.com/studio/420683/naughtytalulah",
       icon: "clips4sale",
-      thumbnail: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
-      thumbnailPos: "center 14%",
+      thumbnail: "images/studio-clips.jpg",
+      thumbnailFit: "contain",
       active: true,
     },
     {
@@ -128,8 +128,7 @@ window.CREATOR_CONFIG = {
       note: "Step right into the action—watch our newest 180° VR scenes",
       url: "https://www.sexlikereal.com/studios/naughty-talulah-vr-1131?sort=mostRecent",
       icon: "vr_slr",
-      thumbnail: "images/talulah-overlook.jpg",
-      thumbnailPos: "center 20%",
+      thumbnail: "images/studio-slr.webp",
       active: true,
     },
     {
@@ -140,8 +139,7 @@ window.CREATOR_CONFIG = {
       note: "Fresh 180° VR releases & our full immersive archive",
       url: "https://vrporn.com/studio/naughty-talulah-vr/?category=new",
       icon: "vr",
-      thumbnail: "images/talulah-outdoor.jpg",
-      thumbnailPos: "center 16%",
+      thumbnail: "images/studio-vr.avif",
       active: true,
     },
   ],
