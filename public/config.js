@@ -13,8 +13,8 @@ window.CREATOR_CONFIG = {
 
   entryGate: {
     enabled: true,
-    photo: "images/theswitchcouple_1793123503_4017332236407675737_65693884057.jpg",
-    photoPosition: "42% 18%",
+    photo: "images/talulah-lake-fit.jpg",
+    photoPosition: "center 16%",
     title: "Talulah Mae",
     subtitle: "Official Links · 18+",
     buttonText: "I'm 18+, continue",
@@ -64,7 +64,7 @@ window.CREATOR_CONFIG = {
     highlights: ["Full Videos", "Couple Sessions", "1-on-1 Chat"],
     cta: "Unlock VIP Access",
     url: "https://onlyfans.com/fit_elf_tal",
-    vaultTeaser: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
+    vaultTeaser: "images/talulah-robe.jpg",
     icon: "onlyfans",
   },
 
@@ -104,8 +104,8 @@ window.CREATOR_CONFIG = {
       note: "Pick your tier for full videos, customs & exclusive feed",
       url: "https://fans.ly/fitelftal",
       icon: "fansly",
-      thumbnail: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
-      thumbnailPos: "center 18%",
+      thumbnail: "images/talulah-robe.jpg",
+      thumbnailPos: "center 12%",
       active: true,
     },
     {
@@ -116,8 +116,8 @@ window.CREATOR_CONFIG = {
       note: "Own our hottest individual scenes anytime—no subscription needed",
       url: "https://www.clips4sale.com/studio/420683/naughtytalulah",
       icon: "clips4sale",
-      thumbnail: "images/studio-clips.jpg",
-      thumbnailFit: "contain",
+      thumbnail: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
+      thumbnailPos: "center 14%",
       active: true,
     },
     {
@@ -128,7 +128,8 @@ window.CREATOR_CONFIG = {
       note: "Step right into the action—watch our newest 180° VR scenes",
       url: "https://www.sexlikereal.com/studios/naughty-talulah-vr-1131?sort=mostRecent",
       icon: "vr_slr",
-      thumbnail: "images/studio-slr.webp",
+      thumbnail: "images/talulah-overlook.jpg",
+      thumbnailPos: "center 20%",
       active: true,
     },
     {
@@ -139,7 +140,8 @@ window.CREATOR_CONFIG = {
       note: "Fresh 180° VR releases & our full immersive archive",
       url: "https://vrporn.com/studio/naughty-talulah-vr/?category=new",
       icon: "vr",
-      thumbnail: "images/studio-vr.avif",
+      thumbnail: "images/talulah-outdoor.jpg",
+      thumbnailPos: "center 16%",
       active: true,
     },
   ],
@@ -195,9 +197,24 @@ window.CREATOR_CONFIG = {
 
   gallery: [
     {
+      src: "images/talulah-lake-fit.jpg",
+      alt: "Fit & Flirty",
+      pos: "center 16%",
+    },
+    {
       src: "images/theswitchcouple_1754837347_3696166022488116053_65693884057.jpg",
       alt: "Cabana Vibes",
       pos: "center 24%",
+    },
+    {
+      src: "images/talulah-overlook.jpg",
+      alt: "Lake Overlook",
+      pos: "center 20%",
+    },
+    {
+      src: "images/talulah-outdoor.jpg",
+      alt: "Desert Chill",
+      pos: "center 16%",
     },
     {
       src: "images/theswitchcouple_1796241104_4043484694623183517_65693884057.jpg",
@@ -208,11 +225,6 @@ window.CREATOR_CONFIG = {
       src: "images/theswitchcouple_1793123503_4017332236407675737_65693884057.jpg",
       alt: "After Hours",
       pos: "center 20%",
-    },
-    {
-      src: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
-      alt: "Emerald Lingerie",
-      pos: "center 14%",
     },
   ],
 
