@@ -97,6 +97,7 @@
   const LOCK_SVG = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
 
   let activeVariant = "A";
+  let hasEnteredHub = false;
 
   function resolveVariant() {
     if (!cfg.abTest || !cfg.abTest.enabled || !cfg.abTest.variants) return "A";
@@ -254,6 +255,7 @@
     const eg = cfg.entryGate || {};
     const p = cfg.profile || {};
     if (eg.enabled === false) {
+      hasEnteredHub = true;
       gate.hidden = true;
       hubShell.hidden = false;
       document.body.classList.remove("is-gated");
@@ -288,11 +290,23 @@
     }
   }
 
+  function renderStepTwo() {
+    renderProfile();
+    renderSpotlight();
+    renderStudioHighlights();
+    renderStudios();
+    renderAudienceChannel();
+    renderSocials();
+    renderGallery();
+  }
+
   function enterHubStep() {
     const gate = document.getElementById("entryGate");
     const hubShell = document.getElementById("hubShell");
     if (!gate || !hubShell) return;
 
+    hasEnteredHub = true;
+    renderStepTwo();
     gate.hidden = true;
     hubShell.hidden = false;
     document.body.classList.remove("is-gated");
@@ -455,6 +469,20 @@
       tile.href = buildTrackedUrl(studio.url, "studio_directory");
       tile.target = "_blank";
       tile.rel = "noopener noreferrer";
+
+      if (studio.thumbnail) {
+        const thumb = document.createElement("div");
+        thumb.className =
+          "studio-tile__thumb" +
+          (studio.thumbnailFit === "contain" ? " studio-tile__thumb--contain" : "");
+        const img = document.createElement("img");
+        img.src = studio.thumbnail;
+        img.alt = studio.name;
+        img.loading = "lazy";
+        if (studio.thumbnailPos) img.style.objectPosition = studio.thumbnailPos;
+        thumb.appendChild(img);
+        tile.appendChild(thumb);
+      }
 
       const top = document.createElement("div");
       top.className = "studio-tile__top";
@@ -896,25 +924,13 @@
     applyThemePreset();
     initAgeGate();
     renderEntryGate();
-    renderProfile();
-    renderSpotlight();
-    renderStudioHighlights();
-    renderStudios();
-    renderAudienceChannel();
-    renderSocials();
-    renderGallery();
+    if (hasEnteredHub) renderStepTwo();
 
     await loadLiveOverrides();
     activeVariant = resolveVariant();
     applyThemePreset();
     renderEntryGate();
-    renderProfile();
-    renderSpotlight();
-    renderStudioHighlights();
-    renderStudios();
-    renderAudienceChannel();
-    renderSocials();
-    renderGallery();
+    if (hasEnteredHub) renderStepTwo();
 
     sendServerEvent("page_view", "hub");
   }

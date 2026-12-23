@@ -104,6 +104,8 @@ window.CREATOR_CONFIG = {
       note: "Pick your tier for full videos, customs & exclusive feed",
       url: "https://fans.ly/fitelftal",
       icon: "fansly",
+      thumbnail: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
+      thumbnailPos: "center 18%",
       active: true,
     },
     {
@@ -114,6 +116,8 @@ window.CREATOR_CONFIG = {
       note: "Own our hottest individual scenes anytime—no subscription needed",
       url: "https://www.clips4sale.com/studio/420683/naughtytalulah",
       icon: "clips4sale",
+      thumbnail: "images/studio-clips.jpg",
+      thumbnailFit: "contain",
       active: true,
     },
     {
@@ -124,6 +128,7 @@ window.CREATOR_CONFIG = {
       note: "Step right into the action—watch our newest 180° VR scenes",
       url: "https://www.sexlikereal.com/studios/naughty-talulah-vr-1131?sort=mostRecent",
       icon: "vr_slr",
+      thumbnail: "images/studio-slr.webp",
       active: true,
     },
     {
@@ -134,6 +139,7 @@ window.CREATOR_CONFIG = {
       note: "Fresh 180° VR releases & our full immersive archive",
       url: "https://vrporn.com/studio/naughty-talulah-vr/?category=new",
       icon: "vr",
+      thumbnail: "images/studio-vr.avif",
       active: true,
     },
   ],

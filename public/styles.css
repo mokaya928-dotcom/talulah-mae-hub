@@ -714,6 +714,38 @@ a { color: inherit; text-decoration: none; }
 .studio-tile__top,
 .social-tile__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 
+.studio-tile__thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.studio-tile__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.studio-tile:hover .studio-tile__thumb img {
+  transform: scale(1.04);
+}
+
+.studio-tile__thumb--contain img {
+  object-fit: contain;
+  padding: 6px;
+  background: #0f172a;
+}
+
+.studio-tile:hover .studio-tile__thumb--contain img {
+  transform: scale(1.02);
+}
+
 .studio-tile__tag {
   padding: 4px 8px;
   border-radius: var(--radius-pill);
