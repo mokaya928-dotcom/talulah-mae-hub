@@ -740,17 +740,18 @@
       btn.textContent = "Saving...";
       try {
         if (isHttpOrigin()) {
-          await fetch("/api/subscribe", {
+          const res = await fetch("/api/subscribe", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, source: detectTrafficSource(), variant: activeVariant }),
           });
+          if (!res.ok) throw new Error("Static mode");
         }
         sendServerEvent("click", "audience_channel");
         status.textContent = "You are on the VIP backup list.";
         input.value = "";
       } catch {
-        status.textContent = "Could not save right now, please try again.";
+        status.textContent = "Backup signup is offline right now — follow @talulahmaeswitch or @Talulah_Mae for backup links.";
       } finally {
         btn.disabled = false;
         btn.textContent = oldText;

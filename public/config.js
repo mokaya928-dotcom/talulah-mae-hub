@@ -28,9 +28,9 @@ window.CREATOR_CONFIG = {
     enabled: false,
     variants: {
       A: {
-        label: "Lakeside Portrait",
-        heroImage: "images/talulah-lake-fit.jpg",
-        heroPosition: "center 16%",
+        label: "Outdoor OnlyFans",
+        heroImage: "images/talulah-outdoor-of.jpg",
+        heroPosition: "center 14%",
         cta: "Unlock VIP Access",
       },
       B: {
@@ -48,10 +48,10 @@ window.CREATOR_CONFIG = {
     verified: true,
     badgeText: "Official Page",
     tagline: "Real couple energy, late night sets, and everything way too wild for Instagram 👀 Come play with us inside.",
-    coverImage: "images/theswitchcouple_1793123503_4017332236407675737_65693884057.jpg",
-    coverPosition: "center 22%",
-    heroImage: "images/talulah-lake-fit.jpg",
-    heroPosition: "center 16%",
+    coverImage: "images/talulah-overlook.jpg",
+    coverPosition: "center 26%",
+    heroImage: "images/talulah-outdoor-of.jpg",
+    heroPosition: "center 14%",
   },
 
   spotlight: {
@@ -64,7 +64,7 @@ window.CREATOR_CONFIG = {
     highlights: ["Daily Posts", "2x Weekly Videos", "Free Rebill Video"],
     cta: "Unlock VIP Access",
     url: "https://onlyfans.com/fit_elf_tal",
-    vaultTeaser: "images/talulah-robe.jpg",
+    vaultTeaser: "images/talulah-pink-top.jpg",
     icon: "onlyfans",
   },
 
@@ -116,8 +116,8 @@ window.CREATOR_CONFIG = {
       note: "Own our hottest individual scenes anytime—no subscription needed",
       url: "https://www.clips4sale.com/studio/420683/naughtytalulah",
       icon: "clips4sale",
-      thumbnail: "images/studio-clips.jpg",
-      thumbnailFit: "contain",
+      thumbnail: "images/theswitchcouple_1793123503_4017332236407675737_65693884057.jpg",
+      thumbnailPos: "center 22%",
       active: true,
     },
     {
@@ -195,24 +195,9 @@ window.CREATOR_CONFIG = {
 
   gallery: [
     {
-      src: "images/talulah-lake-fit.jpg",
-      alt: "Fit & Flirty",
-      pos: "center 16%",
-    },
-    {
       src: "images/theswitchcouple_1754837347_3696166022488116053_65693884057.jpg",
       alt: "Cabana Vibes",
       pos: "center 24%",
-    },
-    {
-      src: "images/talulah-overlook.jpg",
-      alt: "Lake Overlook",
-      pos: "center 20%",
-    },
-    {
-      src: "images/talulah-outdoor.jpg",
-      alt: "Desert Chill",
-      pos: "center 16%",
     },
     {
       src: "images/theswitchcouple_1796241104_4043484694623183517_65693884057.jpg",
@@ -220,9 +205,24 @@ window.CREATOR_CONFIG = {
       pos: "center 16%",
     },
     {
-      src: "images/theswitchcouple_1793123503_4017332236407675737_65693884057.jpg",
-      alt: "After Hours",
+      src: "images/talulah-outdoor.jpg",
+      alt: "Desert Chill",
+      pos: "center 16%",
+    },
+    {
+      src: "images/talulah-waterfall.jpg",
+      alt: "Waterfall Dip",
       pos: "center 20%",
+    },
+    {
+      src: "images/talulah-black-tank.jpg",
+      alt: "Late Night",
+      pos: "center 16%",
+    },
+    {
+      src: "images/theswitchcouple_1797442952_4053565831912461922_65693884057.png",
+      alt: "Emerald Set",
+      pos: "center 14%",
     },
   ],
 
